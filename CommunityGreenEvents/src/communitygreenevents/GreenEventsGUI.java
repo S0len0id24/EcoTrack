@@ -11,12 +11,14 @@ package communitygreenevents;
 public class GreenEventsGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GreenEventsGUI.class.getName());
-
+    private EventManager eventManager;
+    
     /**
      * Creates new form GreenEventsGUI
      */
-    public GreenEventsGUI() {
+    public GreenEventsGUI(EventManager eventManager) {
         initComponents();
+        this.eventManager = eventManager;
     }
 
     /**
@@ -120,14 +122,14 @@ public class GreenEventsGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void searchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBtnActionPerformed
-        SearchEventGUI searchEvents = new SearchEventGUI();
+        SearchEventGUI searchEvents = new SearchEventGUI(eventManager);
         searchEvents.setVisible(true);
         
         this.dispose();
     }//GEN-LAST:event_searchBtnActionPerformed
 
     private void viewBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewBtnActionPerformed
-        ViewEventGUI viewEvents = new ViewEventGUI();
+        ViewEventGUI viewEvents = new ViewEventGUI(eventManager);
         viewEvents.setVisible(true);
         
         this.dispose();
@@ -138,14 +140,14 @@ public class GreenEventsGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_homeBtnActionPerformed
 
     private void createBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createBtnActionPerformed
-        CreateEventGUI createEvents = new CreateEventGUI();
+        CreateEventGUI createEvents = new CreateEventGUI(eventManager);
         createEvents.setVisible(true);
         
         this.dispose();
     }//GEN-LAST:event_createBtnActionPerformed
 
     private void registerBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registerBtnActionPerformed
-        RegistrationGUI registerEvents = new RegistrationGUI();
+        RegistrationGUI registerEvents = new RegistrationGUI(eventManager);
         registerEvents.setVisible(true);
         
         this.dispose();
@@ -173,7 +175,7 @@ public class GreenEventsGUI extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new GreenEventsGUI().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new GreenEventsGUI(new EventManager()).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

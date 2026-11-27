@@ -11,12 +11,13 @@ package communitygreenevents;
 public class ViewEventGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ViewEventGUI.class.getName());
-
+    private EventManager eventManager;
     /**
      * Creates new form ViewEventGUI
      */
-    public ViewEventGUI() {
+    public ViewEventGUI(EventManager eventManager) {
         initComponents();
+        this.eventManager = eventManager;
     }
 
     /**
@@ -109,7 +110,7 @@ public class ViewEventGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
-        GreenEventsGUI greenEvents = new GreenEventsGUI();
+        GreenEventsGUI greenEvents = new GreenEventsGUI(eventManager);
         greenEvents.setVisible(true);
 
         this.dispose();
@@ -137,7 +138,7 @@ public class ViewEventGUI extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new ViewEventGUI().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new ViewEventGUI(new EventManager()).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

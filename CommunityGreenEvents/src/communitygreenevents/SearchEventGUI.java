@@ -11,12 +11,13 @@ package communitygreenevents;
 public class SearchEventGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SearchEventGUI.class.getName());
-
+    private EventManager eventManager;
     /**
      * Creates new form SearchEvent
      */
-    public SearchEventGUI() {
+    public SearchEventGUI(EventManager eventManager) {
         initComponents();
+        this.eventManager = eventManager;
     }
 
     /**
@@ -141,7 +142,7 @@ public class SearchEventGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_clearBtnActionPerformed
 
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
-        GreenEventsGUI greenEvents = new GreenEventsGUI();
+        GreenEventsGUI greenEvents = new GreenEventsGUI(eventManager);
         greenEvents.setVisible(true);
 
         this.dispose();
@@ -169,7 +170,7 @@ public class SearchEventGUI extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new SearchEventGUI().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new SearchEventGUI(new EventManager()).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

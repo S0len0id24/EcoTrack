@@ -11,12 +11,13 @@ package communitygreenevents;
 public class CreateEventGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CreateEventGUI.class.getName());
-
+    private EventManager eventManager;
     /**
      * Creates new form CreateEventGUI
      */
-    public CreateEventGUI() {
+    public CreateEventGUI(EventManager eventManager) {
         initComponents();
+        this.eventManager = eventManager;
     }
 
     /**
@@ -79,7 +80,7 @@ public class CreateEventGUI extends javax.swing.JFrame {
         typeLbl.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         typeLbl.setText("Event Type");
 
-        typeCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        typeCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Cleanup", "Tree Planting" }));
         typeCB.addActionListener(this::typeCBActionPerformed);
 
         createBtn.setText("Create Event");
@@ -212,7 +213,7 @@ public class CreateEventGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_typeCBActionPerformed
 
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
-        GreenEventsGUI greenEvents = new GreenEventsGUI();
+        GreenEventsGUI greenEvents = new GreenEventsGUI(eventManager);
         greenEvents.setVisible(true);
         
         this.dispose();
@@ -240,7 +241,7 @@ public class CreateEventGUI extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new CreateEventGUI().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new CreateEventGUI(new EventManager()).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -11,12 +11,14 @@ package communitygreenevents;
 public class RegistrationGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RegistrationGUI.class.getName());
-
+    private EventManager eventManager;
+            
     /**
      * Creates new form RegistrationGUI
      */
-    public RegistrationGUI() {
+    public RegistrationGUI(EventManager eventManager) {
         initComponents();
+        this.eventManager = eventManager;
     }
 
     /**
@@ -152,7 +154,7 @@ public class RegistrationGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_idTFActionPerformed
 
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
-        GreenEventsGUI greenEvents = new GreenEventsGUI();
+        GreenEventsGUI greenEvents = new GreenEventsGUI(eventManager);
         greenEvents.setVisible(true);
 
         this.dispose();
@@ -184,7 +186,7 @@ public class RegistrationGUI extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new RegistrationGUI().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new RegistrationGUI(new EventManager()).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
