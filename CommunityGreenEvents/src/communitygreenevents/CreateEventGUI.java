@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package communitygreenevents;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -84,8 +85,10 @@ public class CreateEventGUI extends javax.swing.JFrame {
         typeCB.addActionListener(this::typeCBActionPerformed);
 
         createBtn.setText("Create Event");
+        createBtn.addActionListener(this::createBtnActionPerformed);
 
         clearBtn.setText("Clear");
+        clearBtn.addActionListener(this::clearBtnActionPerformed);
 
         backBtn.setText("Back");
         backBtn.addActionListener(this::backBtnActionPerformed);
@@ -218,6 +221,57 @@ public class CreateEventGUI extends javax.swing.JFrame {
         
         this.dispose();
     }//GEN-LAST:event_backBtnActionPerformed
+
+    private void createBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createBtnActionPerformed
+        String idText = idTF.getText();
+        String eventName = nameTF.getText();
+        String date = dateTF.getText();
+        String location = locationTF.getText();
+        String maxText = maximumParticipantsTF.getText();
+        
+        if(idText.trim().isEmpty() || eventName.trim().isEmpty() || date.trim().isEmpty() || location.trim().isEmpty() || maxText.trim().isEmpty()){
+            JOptionPane.showMessageDialog(this, "Please fill in all the fields.");
+            return;
+        }
+        
+        int eventId;
+        int maxParticipants;
+        
+        try{
+            eventId = Integer.parseInt(idText);
+            maxParticipants = Integer.parseInt(maxText);
+        }catch(NumberFormatException e){
+            JOptionPane.showMessageDialog(this, "Event ID and Maximum Participants must be in digit format.");
+            return;
+        } if(eventId <= 0 || maxParticipants <= 0){
+            JOptionPane.showMessageDialog(this, "Event ID and Maximum Participants must be bigger than zero.");
+            return;
+        } if(eventManager.searchEvent(eventId) != null){
+            JOptionPane.showMessageDialog(this, "An event with this ID is already existing.");
+            return;
+        }
+        
+        String eventType = typeCB.getSelectedItem().toString();
+        
+        GreenEvent event = null;
+        if(eventType.equals("Cleanup")){
+            event = new CleanupEvent(eventId, eventName, date, location, maxParticipants, "General Area");
+        }else if(eventType.equals("Tree Planting")){
+            event = new TreePlantingEvent(eventId, eventName, date, location, maxParticipants, 0);
+        }
+        
+        eventManager.addEvent(event);
+        JOptionPane.showMessageDialog(this, "Event was created successfully!");
+    }//GEN-LAST:event_createBtnActionPerformed
+
+    private void clearBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearBtnActionPerformed
+        idTF.setText("");
+        nameTF.setText("");
+        dateTF.setText("");
+        locationTF.setText("");
+        maximumParticipantsTF.setText("");
+        typeCB.setSelectedIndex(0);
+    }//GEN-LAST:event_clearBtnActionPerformed
 
     /**
      * @param args the command line arguments
