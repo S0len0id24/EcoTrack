@@ -4,6 +4,8 @@
  */
 package communitygreenevents;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author bunty
@@ -18,6 +20,21 @@ public class ViewEventGUI extends javax.swing.JFrame {
     public ViewEventGUI(EventManager eventManager) {
         initComponents();
         this.eventManager = eventManager;
+        loadEvents();
+    }
+    
+    private void loadEvents(){
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) eventsTbl.getModel();
+        model.setRowCount(0);
+        ArrayList<GreenEvent> events = eventManager.getEvents();
+        
+        for(GreenEvent event : events){
+            model.addRow(new Object[]{
+               event.getEventId(),
+               event.getEventName(),
+               event.getDate()
+            });
+        }
     }
 
     /**

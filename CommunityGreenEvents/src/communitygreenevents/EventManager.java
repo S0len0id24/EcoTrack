@@ -54,4 +54,9 @@ public class EventManager {
         
         return false;
     }
+    
+    // Get all Event Method
+    public ArrayList<GreenEvent> getEvents(){
+        return events;
+    }
 }
