@@ -39,6 +39,7 @@ public class SearchEventGUI extends javax.swing.JFrame {
         searchResultsTA = new javax.swing.JTextArea();
         clearBtn = new javax.swing.JButton();
         backBtn = new javax.swing.JButton();
+        deleteBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -51,6 +52,7 @@ public class SearchEventGUI extends javax.swing.JFrame {
         idTF.addActionListener(this::idTFActionPerformed);
 
         searchBtn.setText("Search");
+        searchBtn.addActionListener(this::searchBtnActionPerformed);
 
         idLbl1.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         idLbl1.setText("Enter Event ID");
@@ -65,6 +67,9 @@ public class SearchEventGUI extends javax.swing.JFrame {
         backBtn.setText("Back");
         backBtn.addActionListener(this::backBtnActionPerformed);
 
+        deleteBtn.setText("Delete Event");
+        deleteBtn.addActionListener(this::deleteBtnActionPerformed);
+
         javax.swing.GroupLayout searchEventsPnlLayout = new javax.swing.GroupLayout(searchEventsPnl);
         searchEventsPnl.setLayout(searchEventsPnlLayout);
         searchEventsPnlLayout.setHorizontalGroup(
@@ -75,7 +80,8 @@ public class SearchEventGUI extends javax.swing.JFrame {
                         .addGap(127, 127, 127)
                         .addGroup(searchEventsPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(searchResultLbl)
-                            .addComponent(clearBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(clearBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(deleteBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 359, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, searchEventsPnlLayout.createSequentialGroup()
@@ -112,7 +118,9 @@ public class SearchEventGUI extends javax.swing.JFrame {
                     .addGroup(searchEventsPnlLayout.createSequentialGroup()
                         .addComponent(searchResultLbl)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(clearBtn))
+                        .addComponent(clearBtn)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(deleteBtn))
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(40, 40, 40)
                 .addComponent(backBtn)
@@ -138,7 +146,8 @@ public class SearchEventGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_idTFActionPerformed
 
     private void clearBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearBtnActionPerformed
-        // TODO add your handling code here:
+        idTF.setText("");
+        searchResultsTA.setText("");
     }//GEN-LAST:event_clearBtnActionPerformed
 
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
@@ -147,6 +156,61 @@ public class SearchEventGUI extends javax.swing.JFrame {
 
         this.dispose();
     }//GEN-LAST:event_backBtnActionPerformed
+
+    private void deleteBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteBtnActionPerformed
+        String idText = idTF.getText();
+        if(idText.trim().isEmpty()){
+            javax.swing.JOptionPane.showMessageDialog(this, "Please enter an Event ID.");
+            return;
+        }
+        
+        int eventId;     
+        try{
+            eventId = Integer.parseInt(idText);
+        }catch(NumberFormatException e){
+            javax.swing.JOptionPane.showMessageDialog(this, "The Event ID must be in digit format.");
+            return;
+        }
+        
+        GreenEvent event = eventManager.searchEvent(eventId);
+        if(event == null){
+            javax.swing.JOptionPane.showMessageDialog(this, "No event has been found with this ID.");
+            return;
+        }  
+        
+        int confirm = javax.swing.JOptionPane.showConfirmDialog(this, "Are you sure you want to delete this event?", "Confirm Deletion", javax.swing.JOptionPane.YES_NO_OPTION);
+        if(confirm == javax.swing.JOptionPane.YES_OPTION){
+            eventManager.deleteEvent(eventId);
+            javax.swing.JOptionPane.showMessageDialog(this, "Event has been deleted successfully!");
+            searchResultsTA.setText("");
+        }else{
+            javax.swing.JOptionPane.showMessageDialog(this, "You have cancelled your request to delete the event");
+        }
+    }//GEN-LAST:event_deleteBtnActionPerformed
+
+    private void searchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBtnActionPerformed
+        String idText = idTF.getText();
+        if(idText.trim().isEmpty()){
+            javax.swing.JOptionPane.showMessageDialog(this, "Please enter an Event ID.");
+            return;
+        }
+        
+        int eventId;     
+        try{
+            eventId = Integer.parseInt(idText);
+        }catch(NumberFormatException e){
+            javax.swing.JOptionPane.showMessageDialog(this, "The Event ID must be in digit format.");
+            return;
+        }
+        
+        GreenEvent event = eventManager.searchEvent(eventId);
+        if(event != null){
+            searchResultsTA.setText(event.displayDetails());
+        }else{
+            searchResultsTA.setText("No event found with ID number " + eventId);
+        }     
+        
+    }//GEN-LAST:event_searchBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -176,6 +240,7 @@ public class SearchEventGUI extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton backBtn;
     private javax.swing.JButton clearBtn;
+    private javax.swing.JButton deleteBtn;
     private javax.swing.JLabel idLbl1;
     private javax.swing.JTextField idTF;
     private javax.swing.JScrollPane jScrollPane1;
