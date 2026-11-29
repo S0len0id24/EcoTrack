@@ -34,6 +34,9 @@ public class NotificationsGUI extends javax.swing.JFrame {
         txtReminder.setBackground(new java.awt.Color(216, 235, 223));
         txtCongrats.setBackground(new java.awt.Color(216, 235, 223));
         
+        displayNotifications();
+        
+        
     }
     
     // Display notifications based on user activity
@@ -42,14 +45,9 @@ public class NotificationsGUI extends javax.swing.JFrame {
         // Get today's date
         String today = LocalDate.now().toString();
         boolean recordedToday = false;
-        
-        System.out.println("Today's date: " + today);
 
         // Check if the user has a record for today
         for (WasteRecord r : manager.getRecords()) {
-            
-        System.out.println("Record date: " + r.getDate());
-        
             if (r.getDate().equals(today)) {
                 recordedToday = true;
                 break;

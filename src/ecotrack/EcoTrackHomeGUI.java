@@ -144,7 +144,6 @@ public class EcoTrackHomeGUI extends javax.swing.JFrame {
     private void btnActivityTrackerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActivityTrackerActionPerformed
         // TODO add your handling code here:
         javax.swing.JOptionPane.showMessageDialog(this, "Activity Tracker is available in the group version.");
-        this.dispose();
        
     }//GEN-LAST:event_btnActivityTrackerActionPerformed
 
@@ -162,7 +161,6 @@ public class EcoTrackHomeGUI extends javax.swing.JFrame {
     private void btnGreenEventsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGreenEventsActionPerformed
         // TODO add your handling code here:
         javax.swing.JOptionPane.showMessageDialog(this, "Community Green Events is available in the group version.");
-        this.dispose();
     }//GEN-LAST:event_btnGreenEventsActionPerformed
 
     /**
