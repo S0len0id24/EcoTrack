@@ -20,6 +20,25 @@ public class SearchEventGUI extends javax.swing.JFrame {
     public SearchEventGUI(EventManager eventManager) {
         initComponents();
         this.eventManager = eventManager;
+        
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+        
+        //For layout
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+        
+        // Set window background colour
+        searchEventsPnl.setBackground(new java.awt.Color(241, 248, 244));
+
+        // Set main title colour
+        titleLbl1.setForeground(new java.awt.Color(27, 67, 50));
     }
 
     /**

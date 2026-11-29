@@ -19,6 +19,19 @@ public class GreenEventsGUI extends javax.swing.JFrame {
     public GreenEventsGUI(EventManager eventManager) {
         initComponents();
         this.eventManager = eventManager;
+        
+        //For layout
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+        
+        // Set window background colour
+        greeneventsPnl.setBackground(new java.awt.Color(241, 248, 244));
+
+        // Set main title colour
+        titleLbl.setForeground(new java.awt.Color(27, 67, 50));
     }
 
     /**
