@@ -72,6 +72,8 @@ public class SearchEventGUI extends javax.swing.JFrame {
 
         idTF.addActionListener(this::idTFActionPerformed);
 
+        searchBtn.setBackground(new java.awt.Color(145, 198, 167));
+        searchBtn.setForeground(new java.awt.Color(0, 0, 0));
         searchBtn.setText("Search");
         searchBtn.addActionListener(this::searchBtnActionPerformed);
 
@@ -82,12 +84,17 @@ public class SearchEventGUI extends javax.swing.JFrame {
         searchResultsTA.setRows(5);
         jScrollPane1.setViewportView(searchResultsTA);
 
+        clearBtn.setBackground(new java.awt.Color(145, 198, 167));
+        clearBtn.setForeground(new java.awt.Color(0, 0, 0));
         clearBtn.setText("Clear");
         clearBtn.addActionListener(this::clearBtnActionPerformed);
 
+        backBtn.setForeground(new java.awt.Color(0, 0, 0));
         backBtn.setText("Back");
         backBtn.addActionListener(this::backBtnActionPerformed);
 
+        deleteBtn.setBackground(new java.awt.Color(220, 80, 80));
+        deleteBtn.setForeground(new java.awt.Color(0, 0, 0));
         deleteBtn.setText("Delete Event");
         deleteBtn.addActionListener(this::deleteBtnActionPerformed);
 

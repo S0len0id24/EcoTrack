@@ -84,12 +84,17 @@ public class RegistrationGUI extends javax.swing.JFrame {
 
         idTF.addActionListener(this::idTFActionPerformed);
 
+        registerBtn.setBackground(new java.awt.Color(145, 198, 167));
+        registerBtn.setForeground(new java.awt.Color(0, 0, 0));
         registerBtn.setText("Register");
         registerBtn.addActionListener(this::registerBtnActionPerformed);
 
+        withdrawBtn.setBackground(new java.awt.Color(220, 80, 80));
+        withdrawBtn.setForeground(new java.awt.Color(0, 0, 0));
         withdrawBtn.setText("Withdraw");
         withdrawBtn.addActionListener(this::withdrawBtnActionPerformed);
 
+        backBtn.setForeground(new java.awt.Color(0, 0, 0));
         backBtn.setText("Back");
         backBtn.addActionListener(this::backBtnActionPerformed);
 

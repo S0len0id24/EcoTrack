@@ -78,6 +78,7 @@ public class ViewEventGUI extends javax.swing.JFrame {
         titleLbl1.setText("View Events");
 
         subTitleLbl.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        subTitleLbl.setForeground(new java.awt.Color(38, 61, 50));
         subTitleLbl.setText("All Community Green Events");
 
         eventsTbl.setModel(new javax.swing.table.DefaultTableModel(
@@ -93,6 +94,7 @@ public class ViewEventGUI extends javax.swing.JFrame {
         ));
         eventsST.setViewportView(eventsTbl);
 
+        backBtn.setForeground(new java.awt.Color(0, 0, 0));
         backBtn.setText("Back");
         backBtn.addActionListener(this::backBtnActionPerformed);
 

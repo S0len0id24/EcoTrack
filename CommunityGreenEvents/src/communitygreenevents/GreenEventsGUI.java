@@ -56,23 +56,32 @@ public class GreenEventsGUI extends javax.swing.JFrame {
         titleLbl.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
         titleLbl.setText("Community Green Events");
 
+        searchBtn.setBackground(new java.awt.Color(145, 198, 167));
         searchBtn.setFont(new java.awt.Font("Trebuchet MS", 0, 14)); // NOI18N
+        searchBtn.setForeground(new java.awt.Color(0, 0, 0));
         searchBtn.setText("Search Event");
         searchBtn.addActionListener(this::searchBtnActionPerformed);
 
+        viewBtn.setBackground(new java.awt.Color(145, 198, 167));
         viewBtn.setFont(new java.awt.Font("Trebuchet MS", 0, 14)); // NOI18N
+        viewBtn.setForeground(new java.awt.Color(0, 0, 0));
         viewBtn.setText("View Event");
         viewBtn.addActionListener(this::viewBtnActionPerformed);
 
         homeBtn.setFont(new java.awt.Font("Trebuchet MS", 0, 12)); // NOI18N
+        homeBtn.setForeground(new java.awt.Color(0, 0, 0));
         homeBtn.setText("Back to Home Page");
         homeBtn.addActionListener(this::homeBtnActionPerformed);
 
+        createBtn.setBackground(new java.awt.Color(145, 198, 167));
         createBtn.setFont(new java.awt.Font("Trebuchet MS", 0, 14)); // NOI18N
+        createBtn.setForeground(new java.awt.Color(0, 0, 0));
         createBtn.setText("Create Event");
         createBtn.addActionListener(this::createBtnActionPerformed);
 
+        registerBtn.setBackground(new java.awt.Color(145, 198, 167));
         registerBtn.setFont(new java.awt.Font("Trebuchet MS", 0, 14)); // NOI18N
+        registerBtn.setForeground(new java.awt.Color(0, 0, 0));
         registerBtn.setText("Register for Event");
         registerBtn.addActionListener(this::registerBtnActionPerformed);
 

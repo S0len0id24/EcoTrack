@@ -99,12 +99,17 @@ public class CreateEventGUI extends javax.swing.JFrame {
         typeCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Cleanup", "Tree Planting" }));
         typeCB.addActionListener(this::typeCBActionPerformed);
 
+        createBtn.setBackground(new java.awt.Color(145, 198, 167));
+        createBtn.setForeground(new java.awt.Color(0, 0, 0));
         createBtn.setText("Create Event");
         createBtn.addActionListener(this::createBtnActionPerformed);
 
+        clearBtn.setBackground(new java.awt.Color(220, 80, 80));
+        clearBtn.setForeground(new java.awt.Color(0, 0, 0));
         clearBtn.setText("Clear");
         clearBtn.addActionListener(this::clearBtnActionPerformed);
 
+        backBtn.setForeground(new java.awt.Color(0, 0, 0));
         backBtn.setText("Back");
         backBtn.addActionListener(this::backBtnActionPerformed);
 
