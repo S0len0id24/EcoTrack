@@ -1,1 +1,3 @@
 TRANSPORT,1,29/11/2026,walk,Walking,5.0
+TRANSPORT,1,29/11/2026,walk,Walking,5.0
+ENERGY,45,29/11/2026,walking,Saving Electricity,1.0

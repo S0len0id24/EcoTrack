@@ -279,7 +279,7 @@ if (selectedType.equals("Walking")
                  manager.addAction(action);
 
              } else if (selectedType.equals("Saving Electricity")) {
-
+                   
                  // Create Energy Saving Activity
                  double hours = Double.parseDouble(txtHoursSaved.getText().trim());
                  System.out.println("TEST: Hours entered = " + hours);
