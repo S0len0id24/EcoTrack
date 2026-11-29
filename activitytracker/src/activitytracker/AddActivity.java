@@ -8,7 +8,7 @@ package activitytracker;
  *
  * @author Hp
  */
-public class AddActivity extends javax.swing.JFrame {
+public class AddActivity extends javax.swing.JFrame{
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AddActivity.class.getName());
 
@@ -46,7 +46,6 @@ public class AddActivity extends javax.swing.JFrame {
         txtHoursSaved = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(600, 650));
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setPreferredSize(new java.awt.Dimension(560, 610));
@@ -85,6 +84,7 @@ public class AddActivity extends javax.swing.JFrame {
 
         btnAddActivity.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         btnAddActivity.setText("Add Activity");
+        btnAddActivity.addActionListener(this::btnAddActivityActionPerformed);
 
         lblDistance.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         lblDistance.setText("Distance");
@@ -207,6 +207,111 @@ public class AddActivity extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtHoursSavedActionPerformed
 
+    private void btnAddActivityActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActivityActionPerformed
+        // TODO add your handling code here:
+        try {
+
+            // Get input values
+            int id = Integer.parseInt(txtActivityID.getText().trim());
+
+            String date = txtDate.getText().trim();
+            String description = txtDescription.getText().trim();
+            String selectedType = cmbActivityType.getSelectedItem().toString();
+
+            // Check required fields
+            if (date.isEmpty() || description.isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Please fill in all required fields.");
+                return;
+            }
+
+            // Check ID
+            if (id <= 0) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Activity ID must be greater than zero.");
+                return;
+            }
+
+            // Get shared ActivityManager
+            ActivityManager manager = ActivityTrackerGUI.getManager();
+
+            // Check for duplicate ID
+            if (manager.searchAction(id) != null) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "This Activity ID already exists.");
+                return;
+            }
+
+            // Create Transport Activity
+if (selectedType.equals("Walking")
+                     || selectedType.equals("Cycling")
+                     || selectedType.equals("Public Transport")) {
+
+                 double distance = Double.parseDouble(txtDistance.getText().trim());
+
+                 if (distance <= 0) {
+                     javax.swing.JOptionPane.showMessageDialog(this,
+                             "Distance must be greater than zero.");
+                     return;
+                 }
+
+                 TransportAction action = new TransportAction(
+                         id, date, description, selectedType, distance);
+
+                 manager.addAction(action);
+
+             } else if (selectedType.equals("Saving Electricity")) {
+
+                 // Create Energy Saving Activity
+                 double hours = Double.parseDouble(txtHoursSaved.getText().trim());
+                 System.out.println("TEST: Hours entered = " + hours);
+
+                 if (hours <= 0) {
+                     javax.swing.JOptionPane.showMessageDialog(this,
+                             "Hours saved must be greater than zero.");
+                     return;
+                 }
+
+                 EnergySavingAction action = new EnergySavingAction(
+                         id, date, description, selectedType, hours);
+
+                 manager.addAction(action);
+
+                 // Temporary check
+                 System.out.println("Hours saved: " + action.getHoursSaved());
+
+             } else {
+
+                 javax.swing.JOptionPane.showMessageDialog(this,
+                         "Please select a valid activity type.");
+                 return;
+             }
+
+// Save activities
+             ActivityTrackerGUI.getFileManager().saveActivities(manager);
+            // Display success message
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Activity added successfully!");
+
+            // Clear input fields
+            txtActivityID.setText("");
+            txtDate.setText("");
+            txtDescription.setText("");
+            txtDistance.setText("");
+            txtHoursSaved.setText("");
+
+        } catch (NumberFormatException e) {
+
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Please enter valid numbers for ID, distance and hours.");
+
+        }
+   
+    
+    
+
+    }//GEN-LAST:event_btnAddActivityActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -250,4 +355,5 @@ public class AddActivity extends javax.swing.JFrame {
     private javax.swing.JTextField txtDistance;
     private javax.swing.JTextField txtHoursSaved;
     // End of variables declaration//GEN-END:variables
+
 }

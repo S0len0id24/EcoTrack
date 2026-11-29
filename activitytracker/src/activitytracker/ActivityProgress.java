@@ -17,8 +17,46 @@ public class ActivityProgress extends javax.swing.JFrame {
      */
     public ActivityProgress() {
         initComponents();
+        displayProgress();
     }
+    
+     private void displayProgress() {
 
+    ActivityManager manager = ActivityTrackerGUI.getManager();
+
+        // Get total number of activities
+        int totalActivities = manager.getActions().size();
+
+        // Get total points
+        int totalPoints = manager.calculateTotalPoints();
+
+        // Display total activities and points
+        lblTotalActivitiesValue.setText(String.valueOf(totalActivities));
+
+        lblTotalPointsValue.setText(String.valueOf(totalPoints));
+
+        // Display summary
+        String summary = "";
+
+        if (totalActivities == 0) {
+
+            summary = "No activities recorded yet.";
+
+        } else {
+
+            summary = "Your Progress Summary:\n\n";
+
+            summary += "You have completed " + totalActivities
+                    + " sustainable activities.\n";
+
+            summary += "You have earned " + totalPoints
+                    + " sustainability points.\n\n";
+
+            summary += "Keep making sustainable choices!";
+        }
+
+        txtSummary.setText(summary);
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

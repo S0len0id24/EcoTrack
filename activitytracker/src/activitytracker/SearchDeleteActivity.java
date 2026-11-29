@@ -54,9 +54,11 @@ public class SearchDeleteActivity extends javax.swing.JFrame {
 
         btnSearch.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnSearch.setText("Search");
+        btnSearch.addActionListener(this::btnSearchActionPerformed);
 
         btnDelete.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         btnDelete.setText("Delete");
+        btnDelete.addActionListener(this::btnDeleteActionPerformed);
 
         txtResult.setColumns(20);
         txtResult.setRows(5);
@@ -136,6 +138,73 @@ public class SearchDeleteActivity extends javax.swing.JFrame {
     private void txtActivityIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtActivityIDActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtActivityIDActionPerformed
+
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
+        // TODO add your handling code here:
+         try {
+
+            int id = Integer.parseInt(txtActivityID.getText().trim());
+
+            ActivityManager manager = ActivityTrackerGUI.getManager();
+
+            SustainableAction action = manager.searchAction(id);
+
+            if (action != null) {
+
+                txtResult.setText(action.displayDetails());
+
+            } else {
+
+                txtResult.setText("No activity found with ID: " + id);
+
+            }
+
+        } catch (NumberFormatException e) {
+
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Please enter a valid Activity ID.");
+
+        }
+    
+    
+    
+    }//GEN-LAST:event_btnSearchActionPerformed
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        // TODO add your handling code here:
+        
+        try {
+
+            int id = Integer.parseInt(txtActivityID.getText().trim());
+
+            ActivityManager manager = ActivityTrackerGUI.getManager();
+
+            boolean deleted = manager.deleteAction(id);
+
+            if (deleted) {
+
+                ActivityTrackerGUI.getFileManager().saveActivities(manager);
+
+                txtResult.setText("Activity with ID " + id
+                        + " has been deleted successfully.");
+
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Activity deleted successfully!");
+
+            } else {
+
+                txtResult.setText("No activity found with ID: " + id);
+
+            }
+
+        } catch (NumberFormatException e) {
+
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Please enter a valid Activity ID.");
+
+        }
+   
+    }//GEN-LAST:event_btnDeleteActionPerformed
 
     /**
      * @param args the command line arguments

@@ -17,8 +17,70 @@ public class DisplayActivities extends javax.swing.JFrame {
      */
     public DisplayActivities() {
         initComponents();
+        displayActivities();
+    }
+       
+   
+    
+    private void displayActivities() {
+
+        // Get the shared ActivityManager
+        ActivityManager manager = ActivityTrackerGUI.getManager();
+
+        // Get the table model
+        javax.swing.table.DefaultTableModel model
+                = (javax.swing.table.DefaultTableModel) tblActivities.getModel();
+
+        // Remove existing rows
+        model.setRowCount(0);
+
+        // Check if activities exist
+        if (manager.getActions().isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No activities have been added yet.");
+            return;
+        }
+
+        // Loop through all activities
+        for (int i = 0; i < manager.getActions().size(); i++) {
+
+            SustainableAction action = manager.getActions().get(i);
+
+            String activityType = "";
+            String distance = "";
+            String hoursSaved = "";
+
+            // Check activity type
+            if (action instanceof TransportAction) {
+
+                TransportAction transport = (TransportAction) action;
+
+                activityType = transport.getTransportType();
+                distance = String.valueOf(transport.getDistanceKm());
+
+            } else if (action instanceof EnergySavingAction) {
+
+                EnergySavingAction energy = (EnergySavingAction) action;
+
+                activityType = energy.getActivityType();
+                hoursSaved = String.valueOf(energy.getHoursSaved());
+            }
+
+            // Add activity details to the table
+            model.addRow(new Object[]{
+                action.getActionId(),
+                action.getDate(),
+                action.getDescription(),
+                activityType,
+                distance,
+                hoursSaved,
+                action.calculatePoints()
+            });
+        }
     }
 
+    
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

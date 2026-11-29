@@ -11,13 +11,27 @@ package activitytracker;
 public class ActivityTrackerGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ActivityTrackerGUI.class.getName());
-
+    private static ActivityManager manager = new ActivityManager();
+    private static ActivityFileManager fileManager = new ActivityFileManager();
+    private static boolean dataLoaded = false;
     /**
      * Creates new form ActivityTrackerGUI
      */
     public ActivityTrackerGUI() {
         initComponents();
+        fileManager.loadActivities(manager);
+         if (!dataLoaded) {
+        fileManager.loadActivities(manager);
+        dataLoaded = true;
     }
+    }
+    
+    public static ActivityManager getManager() {
+    return manager;
+    }
+    public static ActivityFileManager getFileManager() {
+    return fileManager;
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
