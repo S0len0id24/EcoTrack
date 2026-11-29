@@ -4,12 +4,18 @@
  */
 package wasterecyclingmanager;
 
+import javax.swing.table.DefaultTableModel;
+import javax.swing.JOptionPane;
+import java.io.IOException;
+
 /**
  *
  * @author khantsithuhein
  */
 public class ViewRecordsGUI extends javax.swing.JFrame {
-    
+    // Use the shared waste manager
+    private WasteManager manager = WasteManagerGUI.getManager();
+   
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ViewRecordsGUI.class.getName());
 
     /**
@@ -17,6 +23,54 @@ public class ViewRecordsGUI extends javax.swing.JFrame {
      */
     public ViewRecordsGUI() {
         initComponents();
+        
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+        
+        //For Color
+        getContentPane().setBackground(new java.awt.Color(241, 248, 244));
+        lblTitle.setForeground(new java.awt.Color(27, 67, 50));
+        lblSubtitle.setForeground(new java.awt.Color(38, 61, 50));
+        btnSearch.setBackground(new java.awt.Color(145, 198, 167));
+        btnShowAll.setBackground(new java.awt.Color(145, 198, 167));
+        btnDelete.setBackground(new java.awt.Color(240, 170, 170));
+
+        // Prevent users from editing table cells directly
+        tblRecords.setDefaultEditor(Object.class, null);
+        
+        // Display records when the form opens
+        displayRecords();
+        
+        // Adjust table column widths
+        tblRecords.getColumnModel().getColumn(0).setPreferredWidth(65);
+        tblRecords.getColumnModel().getColumn(1).setPreferredWidth(130);
+        tblRecords.getColumnModel().getColumn(2).setPreferredWidth(110);
+        tblRecords.getColumnModel().getColumn(3).setPreferredWidth(110);
+        tblRecords.getColumnModel().getColumn(4).setPreferredWidth(120);
+    }
+
+    // Display all records in the table
+    private void displayRecords() {
+
+        DefaultTableModel model = (DefaultTableModel) tblRecords.getModel();
+
+        // Clear existing table rows
+        model.setRowCount(0);
+
+        // Add each record to the table
+        for (WasteRecord r : manager.getRecords()) {
+
+            model.addRow(new Object[]{
+                r.getRecordId(),
+                r.getRecordType(),
+                r.getDate(),
+                r.getQuantityKg(),
+                r.getDetails()
+            });
+        }
     }
 
     /**
@@ -37,6 +91,7 @@ public class ViewRecordsGUI extends javax.swing.JFrame {
         tblRecords = new javax.swing.JTable();
         btnDelete = new javax.swing.JButton();
         btnBack = new javax.swing.JButton();
+        btnShowAll = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -48,6 +103,7 @@ public class ViewRecordsGUI extends javax.swing.JFrame {
         lblRecordId.setText("RecordID:");
 
         btnSearch.setText("Search");
+        btnSearch.addActionListener(this::btnSearchActionPerformed);
 
         tblRecords.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -60,36 +116,41 @@ public class ViewRecordsGUI extends javax.swing.JFrame {
         jScrollPane1.setViewportView(tblRecords);
 
         btnDelete.setText("Delete Records");
+        btnDelete.addActionListener(this::btnDeleteActionPerformed);
 
         btnBack.setText("Back");
         btnBack.addActionListener(this::btnBackActionPerformed);
+
+        btnShowAll.setText("Show All");
+        btnShowAll.addActionListener(this::btnShowAllActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(25, 25, 25)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblRecordId)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtSearchId)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnSearch)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnShowAll))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(btnDelete)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnBack))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(24, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblSubtitle)
                     .addComponent(lblTitle))
                 .addGap(130, 130, 130))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(37, 37, 37)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblRecordId)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtSearchId, javax.swing.GroupLayout.PREFERRED_SIZE, 256, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnSearch))
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addGroup(layout.createSequentialGroup()
-                            .addComponent(btnDelete)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btnBack))
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 419, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(45, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -102,9 +163,10 @@ public class ViewRecordsGUI extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblRecordId)
                     .addComponent(txtSearchId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnSearch))
-                .addGap(26, 26, 26)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSearch)
+                    .addComponent(btnShowAll))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 223, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnDelete)
@@ -120,6 +182,109 @@ public class ViewRecordsGUI extends javax.swing.JFrame {
         new WasteManagerGUI().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed
+
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
+        // Get the ID entered by the user
+        String id = txtSearchId.getText().trim();
+
+        // Display all records if the search field is empty
+        if (id.isEmpty()) {
+            displayRecords();
+            return;
+        }
+
+        try {
+            // Convert the input to an integer
+            int recordId = Integer.parseInt(id);
+
+            // Search for the record
+            WasteRecord record = manager.searchRecord(recordId);
+
+            // Check if the record exists
+            if (record != null) {
+
+                DefaultTableModel model = (DefaultTableModel) tblRecords.getModel();
+
+                // Clear existing table rows
+                model.setRowCount(0);
+
+                // Display the matching record
+                model.addRow(new Object[]{
+                    record.getRecordId(),
+                    record.getRecordType(),
+                    record.getDate(),
+                    record.getQuantityKg(),
+                    record.getDetails()
+                });
+
+            } else {
+                JOptionPane.showMessageDialog(this, "Record not found.");
+            }
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Please enter a valid Record ID.");
+        }
+    }//GEN-LAST:event_btnSearchActionPerformed
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        // Get the selected row
+        int selectedRow = tblRecords.getSelectedRow();
+
+        // Check if a record is selected
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this,
+                    "Please select a record to delete.");
+            return;
+        }
+
+        // Get the record ID from the selected row
+        int recordId = (int) tblRecords.getValueAt(selectedRow, 0);
+
+        // Ask the user to confirm deletion
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Are you sure you want to delete this record?",
+                "Confirm Delete",
+                JOptionPane.YES_NO_OPTION);
+
+        if (confirm == JOptionPane.YES_OPTION) {
+
+            // Keep the record in case saving fails
+            WasteRecord record = manager.searchRecord(recordId);
+
+            // Delete the record from the ArrayList
+            if (manager.deleteRecord(recordId)) {
+
+                try {
+                    // Update the text file
+                    manager.saveToFile();
+
+                    // Clear the search field and refresh the table
+                    txtSearchId.setText("");
+                    displayRecords();
+
+                    JOptionPane.showMessageDialog(this, "Record deleted successfully!");
+
+                } catch (IOException e) {
+
+                    // Restore the record if saving fails
+                    manager.addRecord(record);
+
+                    displayRecords();
+
+                    JOptionPane.showMessageDialog(this, "Unable to save changes to the file.");
+                }
+            }
+        }
+    }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void btnShowAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnShowAllActionPerformed
+        // Clear the search field
+        txtSearchId.setText("");
+
+        // Display all records again
+        displayRecords();
+        
+    }//GEN-LAST:event_btnShowAllActionPerformed
 
     /**
      * @param args the command line arguments
@@ -150,6 +315,7 @@ public class ViewRecordsGUI extends javax.swing.JFrame {
     private javax.swing.JButton btnBack;
     private javax.swing.JButton btnDelete;
     private javax.swing.JButton btnSearch;
+    private javax.swing.JButton btnShowAll;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblRecordId;
     private javax.swing.JLabel lblSubtitle;
