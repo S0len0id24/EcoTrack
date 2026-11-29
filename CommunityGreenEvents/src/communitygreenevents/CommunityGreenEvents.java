@@ -15,6 +15,10 @@ public class CommunityGreenEvents {
      */
     public static void main(String[] args) {
         EventManager eventManager = new EventManager();
+        EventFileManager fileManager = new EventFileManager();
+        
+        fileManager.loadEvents(eventManager);
+        fileManager.loadRegistrations(eventManager);
         
         GreenEventsGUI gui = new GreenEventsGUI(eventManager);
         gui.setVisible(true);

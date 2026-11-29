@@ -13,6 +13,8 @@ public class CreateEventGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CreateEventGUI.class.getName());
     private EventManager eventManager;
+    private EventFileManager fileManager = new EventFileManager();
+    
     /**
      * Creates new form CreateEventGUI
      */
@@ -261,6 +263,7 @@ public class CreateEventGUI extends javax.swing.JFrame {
         }
         
         eventManager.addEvent(event);
+        fileManager.saveEvents(eventManager);
         JOptionPane.showMessageDialog(this, "Event was created successfully!");
     }//GEN-LAST:event_createBtnActionPerformed
 

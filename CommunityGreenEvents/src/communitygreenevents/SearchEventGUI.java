@@ -12,6 +12,8 @@ public class SearchEventGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SearchEventGUI.class.getName());
     private EventManager eventManager;
+    private EventFileManager fileManager = new EventFileManager();
+    
     /**
      * Creates new form SearchEvent
      */
@@ -181,6 +183,7 @@ public class SearchEventGUI extends javax.swing.JFrame {
         int confirm = javax.swing.JOptionPane.showConfirmDialog(this, "Are you sure you want to delete this event?", "Confirm Deletion", javax.swing.JOptionPane.YES_NO_OPTION);
         if(confirm == javax.swing.JOptionPane.YES_OPTION){
             eventManager.deleteEvent(eventId);
+            fileManager.saveEvents(eventManager);
             javax.swing.JOptionPane.showMessageDialog(this, "Event has been deleted successfully!");
             searchResultsTA.setText("");
         }else{

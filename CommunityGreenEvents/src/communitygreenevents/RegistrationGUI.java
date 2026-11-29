@@ -14,6 +14,7 @@ public class RegistrationGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RegistrationGUI.class.getName());
     private EventManager eventManager;
+    private EventFileManager fileManager = new EventFileManager();
             
     /**
      * Creates new form RegistrationGUI
@@ -198,6 +199,7 @@ public class RegistrationGUI extends javax.swing.JFrame {
         
         EventRegistration registration = new EventRegistration(participantName, emailAddress, eventId);
         eventManager.addRegistration(registration);
+        fileManager.saveRegistrations(eventManager);
         JOptionPane.showMessageDialog(this, "Successfully registered!");
         
         nameTF.setText("");
@@ -224,6 +226,7 @@ public class RegistrationGUI extends javax.swing.JFrame {
         }
         
         if(eventManager.withdrawRegistration(emailAddress, eventId)){
+            fileManager.saveRegistrations(eventManager);
             JOptionPane.showMessageDialog(this, "You have succesffully withdrawn from this event");  
         }else{
             JOptionPane.showMessageDialog(this, "No registration was found for this email address and Event ID.");

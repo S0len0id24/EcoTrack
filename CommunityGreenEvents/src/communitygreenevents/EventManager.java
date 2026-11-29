@@ -106,4 +106,8 @@ public class EventManager {
     public ArrayList<GreenEvent> getEvents(){
         return events;
     }
+    
+    public ArrayList<EventRegistration> getRegistrations(){
+        return registrations;
+    }
 }
