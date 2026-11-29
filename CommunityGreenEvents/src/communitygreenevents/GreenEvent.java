@@ -8,7 +8,7 @@ package communitygreenevents;
  *
  * @author bunty
  */
-public abstract class GreenEvent {
+public abstract class GreenEvent implements Displayable{
     
     // Declaring our Data Members
     private int eventId;
