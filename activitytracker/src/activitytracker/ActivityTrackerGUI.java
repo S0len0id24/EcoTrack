@@ -94,6 +94,7 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
         btnProgress.addActionListener(this::btnProgressActionPerformed);
 
         btnBack.setText("Back to Main Menu");
+        btnBack.addActionListener(this::btnBackActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -195,6 +196,14 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
         screen.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnProgressActionPerformed
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        // TODO add your handling code here:
+        javax.swing.JOptionPane.showMessageDialog(this,
+        "The Home Page was submitted by another team member(Khant Si Thu Hein).",
+        "Home Page Information",
+        javax.swing.JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_btnBackActionPerformed
 
     /**
      * @param args the command line arguments
