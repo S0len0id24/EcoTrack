@@ -23,16 +23,24 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
          if (!dataLoaded) {
         fileManager.loadActivities(manager);
         dataLoaded = true;
-        // Prevent window resizing
+        
+    }
+         // Prevent window resizing
         setResizable(false);
 
         // Display the window at the centre of the screen
         setLocationRelativeTo(null);
-        getContentPane().setBackground(new java.awt.Color(241, 248, 244));
         lblTitle.setForeground(new java.awt.Color(27, 67, 50));
         lblSubtitle.setForeground(new java.awt.Color(38, 61, 50));
-        
-    }
+        lblDescription.setForeground(new java.awt.Color(38, 61, 50));
+
+        // Set button background colours
+        btnAddActivity.setBackground(new java.awt.Color(145, 198, 167));
+        btnBack.setBackground(new java.awt.Color(145, 198, 167));
+        btnDisplayActivities.setBackground(new java.awt.Color(145, 198, 167));
+        btnProgress.setBackground(new java.awt.Color(145, 198, 167));
+        btnSearchDelete.setBackground(new java.awt.Color(145, 198, 167));
+        jPanel1.setBackground(new java.awt.Color(241, 248, 244));
     }
     
     public static ActivityManager getManager() {

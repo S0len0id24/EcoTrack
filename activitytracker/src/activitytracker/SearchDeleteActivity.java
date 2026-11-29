@@ -22,6 +22,12 @@ public class SearchDeleteActivity extends javax.swing.JFrame {
 
         // Display the window at the centre of the screen
         setLocationRelativeTo(null);
+        lblTitle.setForeground(new java.awt.Color(27, 67, 50));
+        // Set button background colours
+        btnBack.setBackground(new java.awt.Color(145, 198, 167));
+        btnDelete.setBackground(new java.awt.Color(145, 198, 167));
+        btnSearch.setBackground(new java.awt.Color(145, 198, 167));
+        JPanel.setBackground(new java.awt.Color(241, 248, 244));
     }
 
     /**
