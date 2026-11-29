@@ -23,11 +23,17 @@ public class DisplayActivities extends javax.swing.JFrame {
 
         // Display the window at the centre of the screen
         setLocationRelativeTo(null);
-        lblTitle.setForeground(new java.awt.Color(27, 67, 50));
-        lblSubtitle.setForeground(new java.awt.Color(38, 61, 50));
-        // Set button background colours
-        btnBack.setBackground(new java.awt.Color(145, 198, 167));
-       
+        // Set title and subtitle colours
+lblTitle.setForeground(new java.awt.Color(27, 67, 50));
+        lblSubtitle.setForeground(new java.awt.Color(82, 121, 111));
+
+// Set button background colour
+        btnBack.setBackground(new java.awt.Color(64, 145, 108));
+
+// Set button text colour
+        btnBack.setForeground(java.awt.Color.WHITE);
+
+// Set panel background colour
         jPanel1.setBackground(new java.awt.Color(241, 248, 244));
     }
        

@@ -19,7 +19,6 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
      */
     public ActivityTrackerGUI() {
         initComponents();
-        fileManager.loadActivities(manager);
          if (!dataLoaded) {
         fileManager.loadActivities(manager);
         dataLoaded = true;
@@ -30,16 +29,26 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
 
         // Display the window at the centre of the screen
         setLocationRelativeTo(null);
-        lblTitle.setForeground(new java.awt.Color(27, 67, 50));
-        lblSubtitle.setForeground(new java.awt.Color(38, 61, 50));
-        lblDescription.setForeground(new java.awt.Color(38, 61, 50));
+       // Set title and label colours
+lblTitle.setForeground(new java.awt.Color(27, 67, 50));
+        lblSubtitle.setForeground(new java.awt.Color(82, 121, 111));
+        lblDescription.setForeground(new java.awt.Color(82, 121, 111));
 
-        // Set button background colours
-        btnAddActivity.setBackground(new java.awt.Color(145, 198, 167));
-        btnBack.setBackground(new java.awt.Color(145, 198, 167));
-        btnDisplayActivities.setBackground(new java.awt.Color(145, 198, 167));
-        btnProgress.setBackground(new java.awt.Color(145, 198, 167));
-        btnSearchDelete.setBackground(new java.awt.Color(145, 198, 167));
+// Set button colours
+        btnAddActivity.setBackground(new java.awt.Color(64, 145, 108));
+        btnDisplayActivities.setBackground(new java.awt.Color(64, 145, 108));
+        btnSearchDelete.setBackground(new java.awt.Color(64, 145, 108));
+        btnProgress.setBackground(new java.awt.Color(64, 145, 108));
+        btnBack.setBackground(new java.awt.Color(64, 145, 108));
+
+// Set button text to white
+        btnAddActivity.setForeground(java.awt.Color.WHITE);
+        btnDisplayActivities.setForeground(java.awt.Color.WHITE);
+        btnSearchDelete.setForeground(java.awt.Color.WHITE);
+        btnProgress.setForeground(java.awt.Color.WHITE);
+        btnBack.setForeground(java.awt.Color.WHITE);
+
+// Set background colour
         jPanel1.setBackground(new java.awt.Color(241, 248, 244));
     }
     

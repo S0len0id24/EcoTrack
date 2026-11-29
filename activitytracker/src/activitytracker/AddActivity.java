@@ -22,18 +22,26 @@ public class AddActivity extends javax.swing.JFrame{
 
         // Display the window at the centre of the screen
         setLocationRelativeTo(null);
-        lblTitle.setForeground(new java.awt.Color(27, 67, 50));
-        lblActivityID.setForeground(new java.awt.Color(38, 61, 50));
-        lblActivityType.setForeground(new java.awt.Color(38, 61, 50));
-        lblDate.setForeground(new java.awt.Color(27, 67, 50));
-        lblDescription.setForeground(new java.awt.Color(38, 61, 50));
-        lblDistance.setForeground(new java.awt.Color(38, 61, 50));
-        lblHoursSaved.setForeground(new java.awt.Color(38, 61, 50));
+        // Set title colour
+lblTitle.setForeground(new java.awt.Color(27, 67, 50));
 
-        // Set button background colours
-        btnAddActivity.setBackground(new java.awt.Color(145, 198, 167));
-        btnBack.setBackground(new java.awt.Color(145, 198, 167));
-       
+// Set label colours
+        lblActivityID.setForeground(new java.awt.Color(82, 121, 111));
+        lblActivityType.setForeground(new java.awt.Color(82, 121, 111));
+        lblDate.setForeground(new java.awt.Color(27, 67, 50));
+        lblDescription.setForeground(new java.awt.Color(82, 121, 111));
+        lblDistance.setForeground(new java.awt.Color(82, 121, 111));
+        lblHoursSaved.setForeground(new java.awt.Color(82, 121, 111));
+
+// Set button background colours
+        btnAddActivity.setBackground(new java.awt.Color(64, 145, 108));
+        btnBack.setBackground(new java.awt.Color(64, 145, 108));
+
+// Set button text to white
+        btnAddActivity.setForeground(java.awt.Color.WHITE);
+        btnBack.setForeground(java.awt.Color.WHITE);
+
+// Set panel background colour
         jPanel1.setBackground(new java.awt.Color(241, 248, 244));
     }
 

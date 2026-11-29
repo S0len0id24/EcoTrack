@@ -23,16 +23,23 @@ public class ActivityProgress extends javax.swing.JFrame {
 
         // Display the window at the centre of the screen
         setLocationRelativeTo(null);
-        lblSummaryTitle.setForeground(new java.awt.Color(27, 67, 50));
-        lblTitle.setForeground(new java.awt.Color(38, 61, 50));
-        lblSummaryTitle.setForeground(new java.awt.Color(27, 67, 50));
-        lblTotalActivities.setForeground(new java.awt.Color(27, 67, 50));
+       // Set title colours
+lblSummaryTitle.setForeground(new java.awt.Color(27, 67, 50));
+        lblTitle.setForeground(new java.awt.Color(27, 67, 50));
+
+// Set summary label colours
+        lblTotalActivities.setForeground(new java.awt.Color(82, 121, 111));
         lblTotalActivitiesValue.setForeground(new java.awt.Color(27, 67, 50));
-        lblTotalPoints.setForeground(new java.awt.Color(27, 67, 50));
+        lblTotalPoints.setForeground(new java.awt.Color(82, 121, 111));
         lblTotalPointsValue.setForeground(new java.awt.Color(27, 67, 50));
 
-        // Set button background colours
-        btnBack.setBackground(new java.awt.Color(145, 198, 167));
+// Set button background colour
+        btnBack.setBackground(new java.awt.Color(64, 145, 108));
+
+// Set button text colour
+        btnBack.setForeground(java.awt.Color.WHITE);
+
+// Set panel background colour
         jPanel1.setBackground(new java.awt.Color(241, 248, 244));
     }
     

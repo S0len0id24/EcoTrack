@@ -48,16 +48,19 @@ public class ActivityManager {
     // Delete an activity using its ID
     public boolean deleteAction(int actionId) {
 
-        for (int i = 0; i < actions.size(); i++) {
+            boolean deleted = false;
 
-            if (actions.get(i).getActionId() == actionId) {
-                actions.remove(i);
-                return true;
+            for (int i = actions.size() - 1; i >= 0; i--) {
+
+                if (actions.get(i).getActionId() == actionId) {
+
+                    actions.remove(i);
+                    deleted = true;
+                }
             }
-        }
 
-        return false;
-    }
+            return deleted;
+        }
 
     // Calculate total sustainability points
     public int calculateTotalPoints() {

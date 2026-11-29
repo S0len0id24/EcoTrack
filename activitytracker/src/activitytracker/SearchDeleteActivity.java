@@ -22,11 +22,20 @@ public class SearchDeleteActivity extends javax.swing.JFrame {
 
         // Display the window at the centre of the screen
         setLocationRelativeTo(null);
-        lblTitle.setForeground(new java.awt.Color(27, 67, 50));
-        // Set button background colours
-        btnBack.setBackground(new java.awt.Color(145, 198, 167));
-        btnDelete.setBackground(new java.awt.Color(145, 198, 167));
-        btnSearch.setBackground(new java.awt.Color(145, 198, 167));
+       // Set title colour
+lblTitle.setForeground(new java.awt.Color(27, 67, 50));
+
+// Set button background colours
+        btnBack.setBackground(new java.awt.Color(64, 145, 108));
+        btnDelete.setBackground(new java.awt.Color(64, 145, 108));
+        btnSearch.setBackground(new java.awt.Color(64, 145, 108));
+
+// Set button text to white
+        btnBack.setForeground(java.awt.Color.WHITE);
+        btnDelete.setForeground(java.awt.Color.WHITE);
+        btnSearch.setForeground(java.awt.Color.WHITE);
+
+// Set panel background colour
         JPanel.setBackground(new java.awt.Color(241, 248, 244));
     }
 
@@ -184,13 +193,18 @@ public class SearchDeleteActivity extends javax.swing.JFrame {
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
         // TODO add your handling code here:
         
+        
         try {
 
             int id = Integer.parseInt(txtActivityID.getText().trim());
 
             ActivityManager manager = ActivityTrackerGUI.getManager();
 
+            int before = manager.getActions().size();
+
             boolean deleted = manager.deleteAction(id);
+
+            int after = manager.getActions().size();
 
             if (deleted) {
 
@@ -200,21 +214,26 @@ public class SearchDeleteActivity extends javax.swing.JFrame {
                         + " has been deleted successfully.");
 
                 javax.swing.JOptionPane.showMessageDialog(this,
-                        "Activity deleted successfully!");
+                        "Deletion successful!\n"
+                        + "Activities before: " + before + "\n"
+                        + "Activities after: " + after + "\n"
+                        + "File location: "
+                        + new java.io.File("activities.txt").getAbsolutePath());
 
             } else {
 
-                txtResult.setText("No activity found with ID: " + id);
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Activity was not found!\n"
+                        + "Activities in list: " + before);
 
             }
 
-        } catch (NumberFormatException e) {
+} catch (NumberFormatException e) {
 
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Please enter a valid Activity ID.");
+    javax.swing.JOptionPane.showMessageDialog(this,
+            "Please enter a valid Activity ID.");
 
-        }
-   
+}
     }//GEN-LAST:event_btnDeleteActionPerformed
 
     /**
