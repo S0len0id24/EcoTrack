@@ -4,6 +4,8 @@
  */
 package communitygreenevents;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author bunty
@@ -66,6 +68,7 @@ public class RegistrationGUI extends javax.swing.JFrame {
         registerBtn.addActionListener(this::registerBtnActionPerformed);
 
         withdrawBtn.setText("Withdraw");
+        withdrawBtn.addActionListener(this::withdrawBtnActionPerformed);
 
         backBtn.setText("Back");
         backBtn.addActionListener(this::backBtnActionPerformed);
@@ -161,8 +164,75 @@ public class RegistrationGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_backBtnActionPerformed
 
     private void registerBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registerBtnActionPerformed
-        // TODO add your handling code here:
+        String participantName = nameTF.getText();
+        String emailAddress = emailTF.getText();
+        String eventIdInput = idTF.getText();
+        
+        if(participantName.isEmpty() || emailAddress.isEmpty() || eventIdInput.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Please fill in all the fields.");
+            return;
+        }
+        int eventId;
+        
+        try{
+            eventId = Integer.parseInt(eventIdInput);
+        }catch(NumberFormatException e){
+            JOptionPane.showMessageDialog(this, "Please enter a valid Event ID.");
+            return;
+        }
+        
+        if(eventManager.searchEvent(eventId) == null){
+            JOptionPane.showMessageDialog(this, "Event was not found, please check the Event ID");
+            return;
+        }
+        
+        if(eventManager.searchRegistration(emailAddress, eventId) != null){
+            JOptionPane.showMessageDialog(this, "You are already registered for this event.");
+            return;
+        }
+        
+        if(!eventManager.hasAvailableSpaces(eventId)){
+            JOptionPane.showMessageDialog(this, "Sorry, this event is full.");
+            return;
+        }
+        
+        EventRegistration registration = new EventRegistration(participantName, emailAddress, eventId);
+        eventManager.addRegistration(registration);
+        JOptionPane.showMessageDialog(this, "Successfully registered!");
+        
+        nameTF.setText("");
+        emailTF.setText("");
+        idTF.setText("");
     }//GEN-LAST:event_registerBtnActionPerformed
+
+    private void withdrawBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_withdrawBtnActionPerformed
+        String emailAddress = emailTF.getText();
+        String eventIdInput = idTF.getText();
+        
+        if(emailAddress.isEmpty() || eventIdInput.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Please enter your email address and Event ID.");
+            return;
+        }
+        
+        int eventId;
+        
+        try{
+            eventId = Integer.parseInt(eventIdInput);
+        }catch(NumberFormatException e){
+            JOptionPane.showMessageDialog(this, "Please enter a valid Event ID.");
+            return;
+        }
+        
+        if(eventManager.withdrawRegistration(emailAddress, eventId)){
+            JOptionPane.showMessageDialog(this, "You have succesffully withdrawn from this event");  
+        }else{
+            JOptionPane.showMessageDialog(this, "No registration was found for this email address and Event ID.");
+        }
+        
+        nameTF.setText("");
+        emailTF.setText("");
+        idTF.setText("");
+    }//GEN-LAST:event_withdrawBtnActionPerformed
 
     /**
      * @param args the command line arguments
