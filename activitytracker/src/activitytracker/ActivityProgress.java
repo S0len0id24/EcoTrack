@@ -18,6 +18,11 @@ public class ActivityProgress extends javax.swing.JFrame {
     public ActivityProgress() {
         initComponents();
         displayProgress();
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
     }
     
      private void displayProgress() {

@@ -17,6 +17,11 @@ public class SearchDeleteActivity extends javax.swing.JFrame {
      */
     public SearchDeleteActivity() {
         initComponents();
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
     }
 
     /**

@@ -18,6 +18,11 @@ public class DisplayActivities extends javax.swing.JFrame {
     public DisplayActivities() {
         initComponents();
         displayActivities();
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
     }
        
    

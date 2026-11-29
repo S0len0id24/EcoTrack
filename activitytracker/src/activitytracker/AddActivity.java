@@ -17,6 +17,11 @@ public class AddActivity extends javax.swing.JFrame{
      */
     public AddActivity() {
         initComponents();
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
     }
 
     /**

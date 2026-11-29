@@ -23,6 +23,15 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
          if (!dataLoaded) {
         fileManager.loadActivities(manager);
         dataLoaded = true;
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+        getContentPane().setBackground(new java.awt.Color(241, 248, 244));
+        lblTitle.setForeground(new java.awt.Color(27, 67, 50));
+        lblSubtitle.setForeground(new java.awt.Color(38, 61, 50));
+        
     }
     }
     
