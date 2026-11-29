@@ -72,4 +72,7 @@ public class ActivityManager {
 
         return totalPoints;
     }
+     public ArrayList<SustainableAction> getActions() {
+        return actions;
+    }
 }
