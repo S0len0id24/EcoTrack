@@ -11,12 +11,52 @@ package activitytracker;
 public class ActivityTrackerGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ActivityTrackerGUI.class.getName());
-
+    private static ActivityManager manager = new ActivityManager();
+    private static ActivityFileManager fileManager = new ActivityFileManager();
+    private static boolean dataLoaded = false;
     /**
      * Creates new form ActivityTrackerGUI
      */
     public ActivityTrackerGUI() {
         initComponents();
+         if (!dataLoaded) {
+        fileManager.loadActivities(manager);
+        dataLoaded = true;
+        
+    }
+         // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+       // Set title and label colours
+        lblTitle.setForeground(new java.awt.Color(0,0,0));
+        lblSubtitle.setForeground(new java.awt.Color(0,0,0));
+        lblDescription.setForeground(new java.awt.Color(0,0,0));
+
+        // Set button colours
+        btnAddActivity.setBackground(new java.awt.Color(64, 145, 108));
+        btnDisplayActivities.setBackground(new java.awt.Color(64, 145, 108));
+        btnSearchDelete.setBackground(new java.awt.Color(64, 145, 108));
+        btnProgress.setBackground(new java.awt.Color(64, 145, 108));
+        btnBack.setBackground(new java.awt.Color(255,51,51));
+
+        // Set button text to white
+        btnAddActivity.setForeground(new java.awt.Color(0,0,0));
+        btnDisplayActivities.setForeground(new java.awt.Color(0,0,0));
+        btnSearchDelete.setForeground(new java.awt.Color(0,0,0));
+        btnProgress.setForeground(new java.awt.Color(0,0,0));
+        btnBack.setForeground(new java.awt.Color(0,0,0));
+
+        // Set background colour
+        jPanel1.setBackground(new java.awt.Color(241, 248, 244));
+    }
+    
+        public static ActivityManager getManager() {
+        return manager;
+        }
+        public static ActivityFileManager getFileManager() {
+        return fileManager;
     }
 
     /**
@@ -167,7 +207,7 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_btnProgressActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
-        // TODO add your handling code here:\
+        // Return to the main landing page
         new ecotrack.EcoTrackHomeGUI().setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed

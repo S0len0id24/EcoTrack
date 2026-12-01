@@ -17,8 +17,69 @@ public class ActivityProgress extends javax.swing.JFrame {
      */
     public ActivityProgress() {
         initComponents();
-    }
+        displayProgress();
+        // Prevent window resizing
+        setResizable(false);
 
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+        // Set title colours
+        lblSummaryTitle.setForeground(new java.awt.Color(0,0,0));
+        lblTitle.setForeground(new java.awt.Color(0,0,0));
+
+        // Set summary label colours
+        lblTotalActivities.setForeground(new java.awt.Color(0,0,0));
+        lblTotalActivitiesValue.setForeground(new java.awt.Color(0,0,0));
+        lblTotalPoints.setForeground(new java.awt.Color(0,0,0));
+        lblTotalPointsValue.setForeground(new java.awt.Color(0,0,0));
+
+        // Set button background colour
+        btnBack.setBackground(new java.awt.Color(255,51,51));
+
+        // Set button text colour
+        btnBack.setForeground(new java.awt.Color(0,0,0));
+
+        // Set panel background colour
+        jPanel1.setBackground(new java.awt.Color(241, 248, 244));
+    }
+    
+     private void displayProgress() {
+
+        ActivityManager manager = ActivityTrackerGUI.getManager();
+
+            // Get total number of activities
+            int totalActivities = manager.getActions().size();
+
+            // Get total points
+            int totalPoints = manager.calculateTotalPoints();
+
+            // Display total activities and points
+            lblTotalActivitiesValue.setText(String.valueOf(totalActivities));
+
+            lblTotalPointsValue.setText(String.valueOf(totalPoints));
+
+            // Display summary
+            String summary = "";
+
+            if (totalActivities == 0) {
+
+                summary = "No activities recorded yet.";
+
+            } else {
+
+                summary = "Your Progress Summary:\n\n";
+
+                summary += "You have completed " + totalActivities
+                        + " sustainable activities.\n";
+
+                summary += "You have earned " + totalPoints
+                        + " sustainability points.\n\n";
+
+                summary += "Keep making sustainable choices!";
+            }
+
+            txtSummary.setText(summary);
+        }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -41,6 +102,7 @@ public class ActivityProgress extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        btnBack.setBackground(new java.awt.Color(255, 51, 51));
         btnBack.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         btnBack.setText("Back");
         btnBack.addActionListener(this::btnBackActionPerformed);

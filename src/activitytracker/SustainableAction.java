@@ -1,6 +1,6 @@
 package activitytracker;
 
-public abstract class SustainableAction {
+public abstract class SustainableAction implements PointCalculator {
 
     // Common attributes
     private int actionId;

@@ -1,0 +1,10 @@
+ENERGY,45,29/11/2026,walking,Saving Electricity,1.0
+ENERGY,45,29/11/2026,walking,Saving Electricity,1.0
+ENERGY,45,29/11/2026,walking,Saving Electricity,1.0
+ENERGY,45,29/11/2026,walking,Saving Electricity,1.0
+ENERGY,45,29/11/2026,walking,Saving Electricity,1.0
+ENERGY,45,29/11/2026,walking,Saving Electricity,1.0
+ENERGY,45,29/11/2026,walking,Saving Electricity,1.0
+ENERGY,45,29/11/2026,walking,Saving Electricity,1.0
+ENERGY,45,29/11/2026,walking,Saving Electricity,1.0
+ENERGY,45,29/11/2026,walking,Saving Electricity,1.0
