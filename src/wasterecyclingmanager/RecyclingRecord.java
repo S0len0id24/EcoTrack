@@ -12,10 +12,11 @@ package wasterecyclingmanager;
  */
 
 public class RecyclingRecord extends WasteRecord {
-    // Recycling specific attribute
+    // Recycling specific attribute (Encapsulation like private)
     private String materialType;
 
-    // Constructor
+    // Initialise common attributes using the parent constructor
+    // and store the material type
     public RecyclingRecord(int recordId, String date, double quantityKg, String materialType) {
         super(recordId, date, quantityKg);
         this.materialType = materialType;
@@ -31,18 +32,17 @@ public class RecyclingRecord extends WasteRecord {
         this.materialType = materialType;
     }
     
-    // Override methods for recycling records
-    //These two are written regarding to ViewRecordsGUI.
+    // Implement abstract methods from the parent class (WasteRecord)
+    
+    // Return the record type to identify recycling records
     @Override
     public String getRecordType() {
         return "Recycling";
     }
 
+    // Return the specific material used in a recycling record
     @Override
     public String getDetails() {
         return materialType;
     }
-    
-    
-    
 }
