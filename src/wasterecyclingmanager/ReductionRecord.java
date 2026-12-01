@@ -11,11 +11,13 @@ package wasterecyclingmanager;
  * Stores the method used to reduce waste.
  */
 
+//concrete child class of WasteRecord
 public class ReductionRecord extends WasteRecord{
-    // Reduction specific attribute
+    // Reduction specific attribute(Encapsulation like private)
     private String reductionMethod;
 
-    // Constructor
+    // Initialise common attributes using the parent constructor
+    // and store the reduction method
     public ReductionRecord(int recordId, String date, double quantityKg, String reductionMethod) {
         super(recordId, date, quantityKg);
         this.reductionMethod = reductionMethod;
@@ -31,13 +33,14 @@ public class ReductionRecord extends WasteRecord{
         this.reductionMethod = reductionMethod;
     }
     
-    // Override methods for waste reduction records
-    //These two are written regarding to ViewRecordsGUI.
+    //Implement abstract methods from parent lcass (Waste Record)
+    // Return the record type to identify reduction records
     @Override
     public String getRecordType() {
         return "Waste Reduction";
     }
 
+    // Return the specific details of a reduction record
     @Override
     public String getDetails() {
         return reductionMethod;
