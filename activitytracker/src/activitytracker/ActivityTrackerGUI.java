@@ -30,34 +30,34 @@ public class ActivityTrackerGUI extends javax.swing.JFrame {
         // Display the window at the centre of the screen
         setLocationRelativeTo(null);
        // Set title and label colours
-lblTitle.setForeground(new java.awt.Color(27, 67, 50));
-        lblSubtitle.setForeground(new java.awt.Color(82, 121, 111));
-        lblDescription.setForeground(new java.awt.Color(82, 121, 111));
+        lblTitle.setForeground(new java.awt.Color(0,0,0));
+        lblSubtitle.setForeground(new java.awt.Color(0,0,0));
+        lblDescription.setForeground(new java.awt.Color(0,0,0));
 
-// Set button colours
+        // Set button colours
         btnAddActivity.setBackground(new java.awt.Color(64, 145, 108));
         btnDisplayActivities.setBackground(new java.awt.Color(64, 145, 108));
         btnSearchDelete.setBackground(new java.awt.Color(64, 145, 108));
         btnProgress.setBackground(new java.awt.Color(64, 145, 108));
-        btnBack.setBackground(new java.awt.Color(64, 145, 108));
+        btnBack.setBackground(new java.awt.Color(255,51,51));
 
-// Set button text to white
-        btnAddActivity.setForeground(java.awt.Color.WHITE);
-        btnDisplayActivities.setForeground(java.awt.Color.WHITE);
-        btnSearchDelete.setForeground(java.awt.Color.WHITE);
-        btnProgress.setForeground(java.awt.Color.WHITE);
-        btnBack.setForeground(java.awt.Color.WHITE);
+        // Set button text to white
+        btnAddActivity.setForeground(new java.awt.Color(0,0,0));
+        btnDisplayActivities.setForeground(new java.awt.Color(0,0,0));
+        btnSearchDelete.setForeground(new java.awt.Color(0,0,0));
+        btnProgress.setForeground(new java.awt.Color(0,0,0));
+        btnBack.setForeground(new java.awt.Color(0,0,0));
 
-// Set background colour
+        // Set background colour
         jPanel1.setBackground(new java.awt.Color(241, 248, 244));
     }
     
-    public static ActivityManager getManager() {
-    return manager;
+        public static ActivityManager getManager() {
+        return manager;
+        }
+        public static ActivityFileManager getFileManager() {
+        return fileManager;
     }
-    public static ActivityFileManager getFileManager() {
-    return fileManager;
-}
 
     /**
      * This method is called from within the constructor to initialize the form.

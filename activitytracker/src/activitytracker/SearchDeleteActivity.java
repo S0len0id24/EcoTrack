@@ -23,19 +23,19 @@ public class SearchDeleteActivity extends javax.swing.JFrame {
         // Display the window at the centre of the screen
         setLocationRelativeTo(null);
        // Set title colour
-lblTitle.setForeground(new java.awt.Color(27, 67, 50));
+        lblTitle.setForeground(new java.awt.Color(0,0,0));
 
-// Set button background colours
-        btnBack.setBackground(new java.awt.Color(64, 145, 108));
-        btnDelete.setBackground(new java.awt.Color(64, 145, 108));
-        btnSearch.setBackground(new java.awt.Color(64, 145, 108));
+        // Set button background colours
+        btnBack.setBackground(new java.awt.Color(255,51,51));
+        btnDelete.setBackground(new java.awt.Color(255,51,51));
+        btnSearch.setBackground(new java.awt.Color(255,51,51));
 
-// Set button text to white
-        btnBack.setForeground(java.awt.Color.WHITE);
-        btnDelete.setForeground(java.awt.Color.WHITE);
-        btnSearch.setForeground(java.awt.Color.WHITE);
+        // Set button text to white
+        btnBack.setForeground(new java.awt.Color(0,0,0));
+        btnDelete.setForeground(new java.awt.Color(0,0,0));
+        btnSearch.setForeground(new java.awt.Color(0,0,0));
 
-// Set panel background colour
+        // Set panel background colour
         JPanel.setBackground(new java.awt.Color(241, 248, 244));
     }
 
@@ -105,7 +105,7 @@ lblTitle.setForeground(new java.awt.Color(27, 67, 50));
                                 .addComponent(txtActivityID, javax.swing.GroupLayout.PREFERRED_SIZE, 101, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, JPanelLayout.createSequentialGroup()
-                .addContainerGap(129, Short.MAX_VALUE)
+                .addContainerGap(167, Short.MAX_VALUE)
                 .addComponent(lblTitle)
                 .addGap(126, 126, 126))
         );
@@ -122,7 +122,7 @@ lblTitle.setForeground(new java.awt.Color(27, 67, 50));
                     .addComponent(btnSearch)
                     .addComponent(btnDelete))
                 .addGap(28, 28, 28)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 77, Short.MAX_VALUE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 145, Short.MAX_VALUE)
                 .addGap(18, 18, 18)
                 .addComponent(btnBack)
                 .addGap(62, 62, 62))
@@ -132,17 +132,11 @@ lblTitle.setForeground(new java.awt.Color(27, 67, 50));
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addComponent(JPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(24, Short.MAX_VALUE))
+            .addComponent(JPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(21, 21, 21)
-                .addComponent(JPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(54, Short.MAX_VALUE))
+            .addComponent(JPanel, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -228,9 +222,9 @@ lblTitle.setForeground(new java.awt.Color(27, 67, 50));
 
             }
 
-} catch (NumberFormatException e) {
+    } catch (NumberFormatException e) {
 
-    javax.swing.JOptionPane.showMessageDialog(this,
+        javax.swing.JOptionPane.showMessageDialog(this,
             "Please enter a valid Activity ID.");
 
 }

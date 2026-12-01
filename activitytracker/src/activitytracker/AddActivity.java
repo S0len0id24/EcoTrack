@@ -23,25 +23,25 @@ public class AddActivity extends javax.swing.JFrame{
         // Display the window at the centre of the screen
         setLocationRelativeTo(null);
         // Set title colour
-lblTitle.setForeground(new java.awt.Color(27, 67, 50));
+         lblTitle.setForeground(new java.awt.Color(0,0,0));
 
-// Set label colours
-        lblActivityID.setForeground(new java.awt.Color(82, 121, 111));
-        lblActivityType.setForeground(new java.awt.Color(82, 121, 111));
-        lblDate.setForeground(new java.awt.Color(27, 67, 50));
-        lblDescription.setForeground(new java.awt.Color(82, 121, 111));
-        lblDistance.setForeground(new java.awt.Color(82, 121, 111));
-        lblHoursSaved.setForeground(new java.awt.Color(82, 121, 111));
+        // Set label colours
+        lblActivityID.setForeground(new java.awt.Color(0,0,0));
+        lblActivityType.setForeground(new java.awt.Color(0,0,0));
+        lblDate.setForeground(new java.awt.Color(0,0,0));
+        lblDescription.setForeground(new java.awt.Color(0,0,0));
+        lblDistance.setForeground(new java.awt.Color(0,0,0));
+        lblHoursSaved.setForeground(new java.awt.Color(0,0,0));
 
-// Set button background colours
-        btnAddActivity.setBackground(new java.awt.Color(64, 145, 108));
-        btnBack.setBackground(new java.awt.Color(64, 145, 108));
+        // Set button background colours
+        btnAddActivity.setBackground(new java.awt.Color(255,51,51));
+        btnBack.setBackground(new java.awt.Color(255,51,51));
 
-// Set button text to white
-        btnAddActivity.setForeground(java.awt.Color.WHITE);
-        btnBack.setForeground(java.awt.Color.WHITE);
+        // Set button text to white
+        btnAddActivity.setForeground(new java.awt.Color(0,0,0));
+        btnBack.setForeground(new java.awt.Color(0,0,0));
 
-// Set panel background colour
+        // Set panel background colour
         jPanel1.setBackground(new java.awt.Color(241, 248, 244));
     }
 
@@ -269,62 +269,62 @@ lblTitle.setForeground(new java.awt.Color(27, 67, 50));
             }
 
             // Create Transport Activity
-if (selectedType.equals("Walking")
-                     || selectedType.equals("Cycling")
-                     || selectedType.equals("Public Transport")) {
+            if (selectedType.equals("Walking")
+                         || selectedType.equals("Cycling")
+                         || selectedType.equals("Public Transport")) {
 
-                 double distance = Double.parseDouble(txtDistance.getText().trim());
+                    double distance = Double.parseDouble(txtDistance.getText().trim());
 
-                 if (distance <= 0) {
-                     javax.swing.JOptionPane.showMessageDialog(this,
-                             "Distance must be greater than zero.");
-                     return;
-                 }
+                    if (distance <= 0) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Distance must be greater than zero.");
+                        return;
+                    }
 
-                 TransportAction action = new TransportAction(
-                         id, date, description, selectedType, distance);
+                    TransportAction action = new TransportAction(
+                            id, date, description, selectedType, distance);
 
-                 manager.addAction(action);
+                    manager.addAction(action);
 
-             } else if (selectedType.equals("Saving Electricity")) {
-                   
-                 // Create Energy Saving Activity
-                 double hours = Double.parseDouble(txtHoursSaved.getText().trim());
-                 System.out.println("TEST: Hours entered = " + hours);
+                } else if (selectedType.equals("Saving Electricity")) {
 
-                 if (hours <= 0) {
-                     javax.swing.JOptionPane.showMessageDialog(this,
-                             "Hours saved must be greater than zero.");
-                     return;
-                 }
+                    // Create Energy Saving Activity
+                    double hours = Double.parseDouble(txtHoursSaved.getText().trim());
+                    System.out.println("TEST: Hours entered = " + hours);
 
-                 EnergySavingAction action = new EnergySavingAction(
-                         id, date, description, selectedType, hours);
+                    if (hours <= 0) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Hours saved must be greater than zero.");
+                        return;
+                    }
 
-                 manager.addAction(action);
+                    EnergySavingAction action = new EnergySavingAction(
+                            id, date, description, selectedType, hours);
 
-                 // Temporary check
-                 System.out.println("Hours saved: " + action.getHoursSaved());
+                    manager.addAction(action);
 
-             } else {
+                    // Temporary check
+                    System.out.println("Hours saved: " + action.getHoursSaved());
 
-                 javax.swing.JOptionPane.showMessageDialog(this,
-                         "Please select a valid activity type.");
-                 return;
-             }
+                } else {
 
-// Save activities
-             ActivityTrackerGUI.getFileManager().saveActivities(manager);
-            // Display success message
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Activity added successfully!");
+                    javax.swing.JOptionPane.showMessageDialog(this,
+                            "Please select a valid activity type.");
+                    return;
+                }
 
-            // Clear input fields
-            txtActivityID.setText("");
-            txtDate.setText("");
-            txtDescription.setText("");
-            txtDistance.setText("");
-            txtHoursSaved.setText("");
+            // Save activities
+                ActivityTrackerGUI.getFileManager().saveActivities(manager);
+               // Display success message
+               javax.swing.JOptionPane.showMessageDialog(this,
+                       "Activity added successfully!");
+
+               // Clear input fields
+               txtActivityID.setText("");
+               txtDate.setText("");
+               txtDescription.setText("");
+               txtDistance.setText("");
+               txtHoursSaved.setText("");
 
         } catch (NumberFormatException e) {
 

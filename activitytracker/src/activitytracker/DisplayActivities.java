@@ -24,16 +24,16 @@ public class DisplayActivities extends javax.swing.JFrame {
         // Display the window at the centre of the screen
         setLocationRelativeTo(null);
         // Set title and subtitle colours
-lblTitle.setForeground(new java.awt.Color(27, 67, 50));
-        lblSubtitle.setForeground(new java.awt.Color(82, 121, 111));
+        lblTitle.setForeground(new java.awt.Color(0,0,0));
+        lblSubtitle.setForeground(new java.awt.Color(0,0,0));
 
-// Set button background colour
-        btnBack.setBackground(new java.awt.Color(64, 145, 108));
+        // Set button background colour
+        btnBack.setBackground(new java.awt.Color(255,51,51));
 
-// Set button text colour
-        btnBack.setForeground(java.awt.Color.WHITE);
+        // Set button text colour
+        btnBack.setForeground(new java.awt.Color(0,0,0));
 
-// Set panel background colour
+        // Set panel background colour
         jPanel1.setBackground(new java.awt.Color(241, 248, 244));
     }
        
@@ -115,7 +115,6 @@ lblTitle.setForeground(new java.awt.Color(27, 67, 50));
         btnBack = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(850, 500));
 
         lblTitle.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
         lblTitle.setText("My Activities");
@@ -147,7 +146,7 @@ lblTitle.setForeground(new java.awt.Color(27, 67, 50));
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(16, 16, 16)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 534, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 575, Short.MAX_VALUE)
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -174,7 +173,7 @@ lblTitle.setForeground(new java.awt.Color(27, 67, 50));
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(29, 29, 29)
                 .addComponent(btnBack)
-                .addContainerGap(64, Short.MAX_VALUE))
+                .addContainerGap(70, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -183,15 +182,13 @@ lblTitle.setForeground(new java.awt.Color(27, 67, 50));
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(23, Short.MAX_VALUE))
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(254, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();

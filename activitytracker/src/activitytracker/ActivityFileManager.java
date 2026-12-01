@@ -1,4 +1,3 @@
-
 package activitytracker;
 
 import java.io.FileWriter;
