@@ -4,6 +4,8 @@
  */
 package communitygreenevents;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author bunty
@@ -11,12 +13,34 @@ package communitygreenevents;
 public class RegistrationGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RegistrationGUI.class.getName());
-
+    private EventManager eventManager;
+    private EventFileManager fileManager = new EventFileManager();
+            
     /**
      * Creates new form RegistrationGUI
      */
-    public RegistrationGUI() {
+    public RegistrationGUI(EventManager eventManager) {
         initComponents();
+        this.eventManager = eventManager;
+        
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+        
+        //For layout
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+        
+        // Set window background colour
+        jPanel1.setBackground(new java.awt.Color(241, 248, 244));
+
+        // Set main title colour
+        titleLbl1.setForeground(new java.awt.Color(27, 67, 50));
     }
 
     /**
@@ -60,11 +84,17 @@ public class RegistrationGUI extends javax.swing.JFrame {
 
         idTF.addActionListener(this::idTFActionPerformed);
 
+        registerBtn.setBackground(new java.awt.Color(145, 198, 167));
+        registerBtn.setForeground(new java.awt.Color(0, 0, 0));
         registerBtn.setText("Register");
         registerBtn.addActionListener(this::registerBtnActionPerformed);
 
+        withdrawBtn.setBackground(new java.awt.Color(220, 80, 80));
+        withdrawBtn.setForeground(new java.awt.Color(0, 0, 0));
         withdrawBtn.setText("Withdraw");
+        withdrawBtn.addActionListener(this::withdrawBtnActionPerformed);
 
+        backBtn.setForeground(new java.awt.Color(0, 0, 0));
         backBtn.setText("Back");
         backBtn.addActionListener(this::backBtnActionPerformed);
 
@@ -152,15 +182,84 @@ public class RegistrationGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_idTFActionPerformed
 
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
-        GreenEventsGUI greenEvents = new GreenEventsGUI();
+        GreenEventsGUI greenEvents = new GreenEventsGUI(eventManager);
         greenEvents.setVisible(true);
 
         this.dispose();
     }//GEN-LAST:event_backBtnActionPerformed
 
     private void registerBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registerBtnActionPerformed
-        // TODO add your handling code here:
+        String participantName = nameTF.getText();
+        String emailAddress = emailTF.getText();
+        String eventIdInput = idTF.getText();
+        
+        if(participantName.isEmpty() || emailAddress.isEmpty() || eventIdInput.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Please fill in all the fields.");
+            return;
+        }
+        int eventId;
+        
+        try{
+            eventId = Integer.parseInt(eventIdInput);
+        }catch(NumberFormatException e){
+            JOptionPane.showMessageDialog(this, "Please enter a valid Event ID.");
+            return;
+        }
+        
+        if(eventManager.searchEvent(eventId) == null){
+            JOptionPane.showMessageDialog(this, "Event was not found, please check the Event ID");
+            return;
+        }
+        
+        if(eventManager.searchRegistration(emailAddress, eventId) != null){
+            JOptionPane.showMessageDialog(this, "You are already registered for this event.");
+            return;
+        }
+        
+        if(!eventManager.hasAvailableSpaces(eventId)){
+            JOptionPane.showMessageDialog(this, "Sorry, this event is full.");
+            return;
+        }
+        
+        EventRegistration registration = new EventRegistration(participantName, emailAddress, eventId);
+        eventManager.addRegistration(registration);
+        fileManager.saveRegistrations(eventManager);
+        JOptionPane.showMessageDialog(this, "Successfully registered!");
+        
+        nameTF.setText("");
+        emailTF.setText("");
+        idTF.setText("");
     }//GEN-LAST:event_registerBtnActionPerformed
+
+    private void withdrawBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_withdrawBtnActionPerformed
+        String emailAddress = emailTF.getText();
+        String eventIdInput = idTF.getText();
+        
+        if(emailAddress.isEmpty() || eventIdInput.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Please enter your email address and Event ID.");
+            return;
+        }
+        
+        int eventId;
+        
+        try{
+            eventId = Integer.parseInt(eventIdInput);
+        }catch(NumberFormatException e){
+            JOptionPane.showMessageDialog(this, "Please enter a valid Event ID.");
+            return;
+        }
+        
+        if(eventManager.withdrawRegistration(emailAddress, eventId)){
+            fileManager.saveRegistrations(eventManager);
+            JOptionPane.showMessageDialog(this, "You have succesffully withdrawn from this event");  
+        }else{
+            JOptionPane.showMessageDialog(this, "No registration was found for this email address and Event ID.");
+        }
+        
+        nameTF.setText("");
+        emailTF.setText("");
+        idTF.setText("");
+    }//GEN-LAST:event_withdrawBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -184,7 +283,7 @@ public class RegistrationGUI extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new RegistrationGUI().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new RegistrationGUI(new EventManager()).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

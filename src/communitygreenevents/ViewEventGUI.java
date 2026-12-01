@@ -4,6 +4,8 @@
  */
 package communitygreenevents;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author bunty
@@ -11,12 +13,47 @@ package communitygreenevents;
 public class ViewEventGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ViewEventGUI.class.getName());
-
+    private EventManager eventManager;
     /**
      * Creates new form ViewEventGUI
      */
-    public ViewEventGUI() {
+    public ViewEventGUI(EventManager eventManager) {
         initComponents();
+        this.eventManager = eventManager;
+        loadEvents();
+        
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+        
+        //For layout
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+        
+        // Set window background colour
+        viewEventsPnl.setBackground(new java.awt.Color(241, 248, 244));
+
+        // Set main title colour
+        titleLbl1.setForeground(new java.awt.Color(27, 67, 50));
+    }
+    
+    private void loadEvents(){
+        javax.swing.table.DefaultTableModel model = (javax.swing.table.DefaultTableModel) eventsTbl.getModel();
+        model.setRowCount(0);
+        ArrayList<GreenEvent> events = eventManager.getEvents();
+        
+        for(GreenEvent event : events){
+            model.addRow(new Object[]{
+               event.getEventId(),
+               event.getEventName(),
+               event.getDate()
+            });
+        }
     }
 
     /**
@@ -41,6 +78,7 @@ public class ViewEventGUI extends javax.swing.JFrame {
         titleLbl1.setText("View Events");
 
         subTitleLbl.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        subTitleLbl.setForeground(new java.awt.Color(38, 61, 50));
         subTitleLbl.setText("All Community Green Events");
 
         eventsTbl.setModel(new javax.swing.table.DefaultTableModel(
@@ -56,6 +94,7 @@ public class ViewEventGUI extends javax.swing.JFrame {
         ));
         eventsST.setViewportView(eventsTbl);
 
+        backBtn.setForeground(new java.awt.Color(0, 0, 0));
         backBtn.setText("Back");
         backBtn.addActionListener(this::backBtnActionPerformed);
 
@@ -109,7 +148,7 @@ public class ViewEventGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
-        GreenEventsGUI greenEvents = new GreenEventsGUI();
+        GreenEventsGUI greenEvents = new GreenEventsGUI(eventManager);
         greenEvents.setVisible(true);
 
         this.dispose();
@@ -137,7 +176,7 @@ public class ViewEventGUI extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new ViewEventGUI().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new ViewEventGUI(new EventManager()).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
