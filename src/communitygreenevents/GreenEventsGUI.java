@@ -16,6 +16,27 @@ public class GreenEventsGUI extends javax.swing.JFrame {
     /**
      * Creates new form GreenEventsGUI
      */
+    // Shared manager for opening from the EcoTrack home page
+    private static EventManager sharedManager;
+
+    // Initialise and load saved records only once
+    private static EventManager getSharedManager() {
+        if (sharedManager == null) {
+            sharedManager = new EventManager();
+
+            EventFileManager fileManager = new EventFileManager();
+            fileManager.loadEvents(sharedManager);
+            fileManager.loadRegistrations(sharedManager);
+        }
+
+        return sharedManager;
+    }
+
+    // Constructor for opening from the main landing page
+    public GreenEventsGUI() {
+        this(getSharedManager());
+    }
+
     public GreenEventsGUI(EventManager eventManager) {
         initComponents();
         this.eventManager = eventManager;
