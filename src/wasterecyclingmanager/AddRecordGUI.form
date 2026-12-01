@@ -112,7 +112,7 @@
     </Component>
     <Component class="javax.swing.JLabel" name="lblRecordType">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Record Type"/>
+        <Property name="text" type="java.lang.String" value="Select Record Type"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JComboBox" name="cmbRecordType">
@@ -130,10 +130,13 @@
     </Component>
     <Component class="javax.swing.JLabel" name="lblRecordId">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Record ID"/>
+        <Property name="text" type="java.lang.String" value="Record ID (e.g. 1001)"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="txtRecordId">
+      <Properties>
+        <Property name="toolTipText" type="java.lang.String" value=""/>
+      </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="lblDate">
       <Properties>
@@ -144,14 +147,14 @@
     </Component>
     <Component class="javax.swing.JLabel" name="lblQuantity">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Quantity (kg)"/>
+        <Property name="text" type="java.lang.String" value="Quantity (kg) (e.g.3.0)"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="txtQuantity">
     </Component>
     <Component class="javax.swing.JLabel" name="lblDetails">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Material Type / Reduction Method"/>
+        <Property name="text" type="java.lang.String" value="Material / Method (e.g.Plastic or Reusable bags)"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="txtDetails">

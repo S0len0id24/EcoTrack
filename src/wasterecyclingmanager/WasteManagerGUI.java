@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package wasterecyclingmanager;
+import java.io.IOException;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -10,15 +12,68 @@ package wasterecyclingmanager;
  */
 public class WasteManagerGUI extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(WasteManagerGUI.class.getName());
+    // Shared manager for all waste and recycling screens
+    private static final WasteManager manager = new WasteManager();
 
+    // Check if saved records have already been loaded
+    private static boolean dataLoaded = false;
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(WasteManagerGUI.class.getName());
+    
     /**
      * Creates new form WasteManagerGUI
      */
     public WasteManagerGUI() {
         initComponents();
-    }
+        //For layout
+        // Prevent window resizing
+        setResizable(false);
 
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+        
+        //For Color
+        // Set the window background colour
+        getContentPane().setBackground(new java.awt.Color(241, 248, 244));
+        
+        // Set the main title colour
+        mainTitle.setForeground(new java.awt.Color(27, 67, 50));
+       
+        //set the subtitle color
+        subTitle.setForeground(new java.awt.Color(38, 61, 50));
+        
+        // Set button background colours
+        btnAddRecord.setBackground(new java.awt.Color(145, 198, 167));
+        btnViewRecords.setBackground(new java.awt.Color(145, 198, 167));
+        btnStatistics.setBackground(new java.awt.Color(145, 198, 167));
+        btnNotifications.setBackground(new java.awt.Color(145, 198, 167));
+        btnBack.setBackground(new java.awt.Color(145,198,167));
+
+        
+        // Load saved records only once
+        if (!dataLoaded) {
+            try {
+                manager.loadFromFile();
+                dataLoaded = true;
+
+            } catch (IOException e) {
+                JOptionPane.showMessageDialog(this, "Unable to load saved records.");
+                
+                btnAddRecord.setEnabled(false);
+                btnViewRecords.setEnabled(false);
+                btnStatistics.setEnabled(false);
+                btnNotifications.setEnabled(false);
+            }
+            
+        }
+    }
+    
+    public static WasteManager getManager(){
+        return manager;
+    }
+    
+    
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -69,20 +124,23 @@ public class WasteManagerGUI extends javax.swing.JFrame {
                 .addComponent(mainTitle)
                 .addGap(94, 94, 94))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(68, 68, 68)
+                .addGap(57, 57, 57)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btnAddRecord, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnStatistics, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(btnStatistics, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnAddRecord, javax.swing.GroupLayout.DEFAULT_SIZE, 111, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnViewRecords)
-                    .addComponent(btnNotifications))
-                .addGap(75, 75, 75))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(btnNotifications, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnViewRecords, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(66, 66, 66))
             .addGroup(layout.createSequentialGroup()
-                .addGap(189, 189, 189)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(subTitle)
-                    .addComponent(btnBack))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 143, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addGap(198, 198, 198)
+                        .addComponent(subTitle)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -94,15 +152,15 @@ public class WasteManagerGUI extends javax.swing.JFrame {
                 .addComponent(subTitle)
                 .addGap(34, 34, 34)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnAddRecord)
-                    .addComponent(btnViewRecords))
+                    .addComponent(btnAddRecord, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnViewRecords, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(74, 74, 74)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnStatistics)
-                    .addComponent(btnNotifications))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 59, Short.MAX_VALUE)
-                .addComponent(btnBack)
-                .addGap(58, 58, 58))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(btnStatistics, javax.swing.GroupLayout.DEFAULT_SIZE, 36, Short.MAX_VALUE)
+                    .addComponent(btnNotifications, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 43, Short.MAX_VALUE)
+                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(34, 34, 34))
         );
 
         pack();

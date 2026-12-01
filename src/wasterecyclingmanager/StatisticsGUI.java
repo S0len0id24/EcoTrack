@@ -9,6 +9,8 @@ package wasterecyclingmanager;
  * @author khantsithuhein
  */
 public class StatisticsGUI extends javax.swing.JFrame {
+    // Use the shared waste manager
+    private WasteManager manager = WasteManagerGUI.getManager();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(StatisticsGUI.class.getName());
 
@@ -17,6 +19,54 @@ public class StatisticsGUI extends javax.swing.JFrame {
      */
     public StatisticsGUI() {
         initComponents();
+        
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+        
+        //For Color
+        getContentPane().setBackground(new java.awt.Color(241, 248, 244));
+        lblTitle.setForeground(new java.awt.Color(27, 67, 50));
+        lblSubtitle.setForeground(new java.awt.Color(38, 61, 50));
+        
+        // Display statistics when the form opens
+        displayStatistics();
+    }
+    
+    
+    // Display waste statistics
+    private void displayStatistics() {
+
+        // Get total quantities from WasteManager
+        double recycled = manager.getTotalRecycled();
+        double reduced = manager.getTotalReduced();
+
+        // Calculate the combined total
+        double total = recycled + reduced;
+
+        // Display total quantities
+        lblTotalRecycled.setText("Total Recycled : " + recycled + " kg");
+        lblTotalReduced.setText("Total Reduced : " + reduced + " kg");
+
+        // Store percentages
+        int recyclingPercentage = 0;
+        int reductionPercentage = 0;
+
+        // Calculate percentages if records exist
+        if (total > 0) {
+            recyclingPercentage = (int) Math.round((recycled / total) * 100);
+            reductionPercentage = 100 - recyclingPercentage;
+        }
+
+        // Update progress bars
+        progressRecycling.setValue(recyclingPercentage);
+        progressReduction.setValue(reductionPercentage);
+
+        // Display percentage text on progress bars
+        progressRecycling.setStringPainted(true);
+        progressReduction.setStringPainted(true);
     }
 
     /**
