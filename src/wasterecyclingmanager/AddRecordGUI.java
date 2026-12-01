@@ -208,11 +208,9 @@ public class AddRecordGUI extends javax.swing.JFrame {
             WasteRecord record;
 
             if (type.equals("Recycling")) {
-                record = new RecyclingRecord(
-                        recordId, date, quantityKg, details);
+                record = new RecyclingRecord( recordId, date, quantityKg, details);
             } else {
-                record = new ReductionRecord(
-                        recordId, date, quantityKg, details);
+                record = new ReductionRecord( recordId, date, quantityKg, details);
             }
 
             // Add the record and check for duplicate ID

@@ -11,7 +11,7 @@ package wasterecyclingmanager;
  * Stores common attributes shared by both record types.
  */
 
-public class WasteRecord {
+public abstract class WasteRecord {
     
     //common attributes
     private int recordId;
@@ -52,14 +52,8 @@ public class WasteRecord {
     }
     
     // Common methods to be overridden by child classes
-    public String getRecordType() {
-        return "Waste Record";
-    }
+    public abstract String getRecordType();
 
-    public String getDetails() {
-        return "";
-    }
-    
-    
+    public abstract String getDetails();
     
 }
