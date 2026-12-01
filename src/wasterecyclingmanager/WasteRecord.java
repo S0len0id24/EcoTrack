@@ -11,14 +11,15 @@ package wasterecyclingmanager;
  * Stores common attributes shared by both record types.
  */
 
+// Abstract parent class - cannot create objects directly
 public abstract class WasteRecord {
     
-    //common attributes
+    //Encapsulation : common attributes
     private int recordId;
     private String date;
     private double quantityKg;
     
-    // Constructor 
+    // Constructor called by child classes using super()
     public WasteRecord(int recordId, String date, double quantityKg) {
         this.recordId = recordId;
         this.date = date;
@@ -51,7 +52,7 @@ public abstract class WasteRecord {
         this.quantityKg = quantityKg;
     }
     
-    // Common methods to be overridden by child classes
+    // Abstract methods implemented by the child classes
     public abstract String getRecordType();
 
     public abstract String getDetails();
