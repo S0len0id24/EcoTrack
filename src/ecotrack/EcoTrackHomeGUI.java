@@ -7,6 +7,7 @@ package ecotrack;
 /**
  *
  * @author khantsithuhein
+ * Home Main Page
  */
 public class EcoTrackHomeGUI extends javax.swing.JFrame {
     
@@ -17,6 +18,24 @@ public class EcoTrackHomeGUI extends javax.swing.JFrame {
      */
     public EcoTrackHomeGUI() {
         initComponents();
+        
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+
+        // For color
+        getContentPane().setBackground(new java.awt.Color(241, 248, 244));
+
+        lblTitle.setForeground(new java.awt.Color(27, 67, 50));
+        lblSubtitle1.setForeground(new java.awt.Color(38, 61, 50));
+        lblSubtitle2.setForeground(new java.awt.Color(27, 67, 50));
+        lblSubtitle3.setForeground(new java.awt.Color(38, 61, 50));
+        btnActivityTracker.setBackground(new java.awt.Color(145, 198, 167));
+        btnWasteManager.setBackground(new java.awt.Color(145, 198, 167));
+        btnGreenEvents.setBackground(new java.awt.Color(145, 198, 167));
+        lblMessage.setForeground(new java.awt.Color(38, 61, 50));
     }
 
     /**
@@ -126,7 +145,6 @@ public class EcoTrackHomeGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
         new activitytracker.ActivityTrackerGUI().setVisible(true);
         this.dispose();
-       
     }//GEN-LAST:event_btnActivityTrackerActionPerformed
 
     private void btnWasteManagerActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnWasteManagerActionPerformed

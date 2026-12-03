@@ -1,0 +1,13 @@
+
+# Generated build files
+/build/
+/dist/
+
+# NetBeans local settings
+/nbproject/private/
+
+# macOS system files
+.DS_Store
+
+# Local waste records
+/wasteRecords.txt

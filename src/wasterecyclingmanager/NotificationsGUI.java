@@ -4,11 +4,14 @@
  */
 package wasterecyclingmanager;
 
+import java.time.LocalDate;
 /**
  *
  * @author khantsithuhein
  */
 public class NotificationsGUI extends javax.swing.JFrame {
+    // Use the shared waste manager
+    private WasteManager manager = WasteManagerGUI.getManager();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(NotificationsGUI.class.getName());
 
@@ -17,6 +20,74 @@ public class NotificationsGUI extends javax.swing.JFrame {
      */
     public NotificationsGUI() {
         initComponents();
+        
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+        
+        //For Color
+        getContentPane().setBackground(new java.awt.Color(241, 248, 244));
+        lblTitle.setForeground(new java.awt.Color(27, 67, 50));
+        lblSubtitle.setForeground(new java.awt.Color(38, 61, 50));
+        txtReminder.setBackground(new java.awt.Color(216, 235, 223));
+        txtCongrats.setBackground(new java.awt.Color(216, 235, 223));
+        
+        displayNotifications();
+        
+        
+    }
+    
+    // Display notifications based on user activity
+    private void displayNotifications() {
+
+        // Get today's date
+        String today = LocalDate.now().toString();
+        boolean recordedToday = false;
+
+        // Check if the user has a record for today
+        for (WasteRecord r : manager.getRecords()) {
+            if (r.getDate().equals(today)) {
+                recordedToday = true;
+                break;
+            }
+        }
+
+        // Display daily reminder based on user activity
+        if (recordedToday) {
+
+            txtReminder.setText(
+                    "Amazing work! You have recorded your activity today. "
+                    + "Every small action helps build a greener planet!");
+
+        } else if (!manager.getRecords().isEmpty()) {
+
+            txtReminder.setText(
+                    "Well done on your previous efforts! "
+                    + "Keep the momentum going by recording today's activity.");
+
+        } else {
+
+            txtReminder.setText(
+                    "Remember to record your first sustainable activity today!");
+        }
+
+        // Get total waste quantities
+        double recycled = manager.getTotalRecycled();
+        double reduced = manager.getTotalReduced();
+
+        // Display personalised encouragement
+        if (recycled > 0 || reduced > 0) {
+            txtCongrats.setText(
+                    "Great job! You have recycled " + recycled
+                    + " kg and reduced " + reduced + " kg of waste. "
+                    + "Every small effort counts towards a greener future!");
+        } else {
+            txtCongrats.setText(
+                    "Your sustainability journey starts with one small action. "
+                    + "Add your first waste record today!");
+        }
     }
 
     /**
@@ -78,7 +149,7 @@ public class NotificationsGUI extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
+                .addGap(0, 161, Short.MAX_VALUE)
                 .addComponent(lblSubtitle)
                 .addGap(141, 141, 141))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
@@ -89,15 +160,15 @@ public class NotificationsGUI extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(54, 54, 54)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 446, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 456, Short.MAX_VALUE)
                             .addComponent(lblCongratsTitle)
                             .addComponent(lblReminderTitle)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 456, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(jScrollPane1)))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(213, 213, 213)
+                        .addGap(227, 227, 227)
                         .addComponent(btnBack)))
-                .addContainerGap(23, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -109,14 +180,14 @@ public class NotificationsGUI extends javax.swing.JFrame {
                 .addGap(26, 26, 26)
                 .addComponent(lblReminderTitle)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblCongratsTitle)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(btnBack)
-                .addContainerGap(63, Short.MAX_VALUE))
+                .addContainerGap(39, Short.MAX_VALUE))
         );
 
         pack();

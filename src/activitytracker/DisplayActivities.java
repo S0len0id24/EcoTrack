@@ -17,8 +17,87 @@ public class DisplayActivities extends javax.swing.JFrame {
      */
     public DisplayActivities() {
         initComponents();
+        displayActivities();
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+        // Set title and subtitle colours
+        lblTitle.setForeground(new java.awt.Color(0,0,0));
+        lblSubtitle.setForeground(new java.awt.Color(0,0,0));
+
+        // Set button background colour
+        btnBack.setBackground(new java.awt.Color(255,51,51));
+
+        // Set button text colour
+        btnBack.setForeground(new java.awt.Color(0,0,0));
+
+        // Set panel background colour
+        jPanel1.setBackground(new java.awt.Color(241, 248, 244));
+    }
+       
+   
+    
+    private void displayActivities() {
+
+        // Get the shared ActivityManager
+        ActivityManager manager = ActivityTrackerGUI.getManager();
+
+        // Get the table model
+        javax.swing.table.DefaultTableModel model
+                = (javax.swing.table.DefaultTableModel) tblActivities.getModel();
+
+        // Remove existing rows
+        model.setRowCount(0);
+
+        // Check if activities exist
+        if (manager.getActions().isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "No activities have been added yet.");
+            return;
+        }
+
+        // Loop through all activities
+        for (int i = 0; i < manager.getActions().size(); i++) {
+
+            SustainableAction action = manager.getActions().get(i);
+
+            String activityType = "";
+            String distance = "";
+            String hoursSaved = "";
+
+            // Check activity type
+            if (action instanceof TransportAction) {
+
+                TransportAction transport = (TransportAction) action;
+
+                activityType = transport.getTransportType();
+                distance = String.valueOf(transport.getDistanceKm());
+
+            } else if (action instanceof EnergySavingAction) {
+
+                EnergySavingAction energy = (EnergySavingAction) action;
+
+                activityType = energy.getActivityType();
+                hoursSaved = String.valueOf(energy.getHoursSaved());
+            }
+
+            // Add activity details to the table
+            model.addRow(new Object[]{
+                action.getActionId(),
+                action.getDate(),
+                action.getDescription(),
+                activityType,
+                distance,
+                hoursSaved,
+                action.calculatePoints()
+            });
+        }
     }
 
+    
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -36,7 +115,6 @@ public class DisplayActivities extends javax.swing.JFrame {
         btnBack = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(850, 500));
 
         lblTitle.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
         lblTitle.setText("My Activities");
@@ -68,7 +146,7 @@ public class DisplayActivities extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(16, 16, 16)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 534, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 575, Short.MAX_VALUE)
                 .addContainerGap())
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -95,7 +173,7 @@ public class DisplayActivities extends javax.swing.JFrame {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 211, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(29, 29, 29)
                 .addComponent(btnBack)
-                .addContainerGap(64, Short.MAX_VALUE))
+                .addContainerGap(70, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -104,15 +182,13 @@ public class DisplayActivities extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(23, Short.MAX_VALUE))
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(254, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();

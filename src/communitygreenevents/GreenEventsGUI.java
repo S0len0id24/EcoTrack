@@ -11,12 +11,48 @@ package communitygreenevents;
 public class GreenEventsGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GreenEventsGUI.class.getName());
-
+    private EventManager eventManager;
+    
     /**
      * Creates new form GreenEventsGUI
      */
+    // Shared manager for opening from the EcoTrack home page
+    private static EventManager sharedManager;
+
+    // Initialise and load saved records only once
+    private static EventManager getSharedManager() {
+        if (sharedManager == null) {
+            sharedManager = new EventManager();
+
+            EventFileManager fileManager = new EventFileManager();
+            fileManager.loadEvents(sharedManager);
+            fileManager.loadRegistrations(sharedManager);
+        }
+
+        return sharedManager;
+    }
+
+    // Constructor for opening from the main landing page
     public GreenEventsGUI() {
+        this(getSharedManager());
+    }
+
+    public GreenEventsGUI(EventManager eventManager) {
         initComponents();
+        this.eventManager = eventManager;
+        
+        //For layout
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+        
+        // Set window background colour
+        greeneventsPnl.setBackground(new java.awt.Color(241, 248, 244));
+
+        // Set main title colour
+        titleLbl.setForeground(new java.awt.Color(27, 67, 50));
     }
 
     /**
@@ -41,23 +77,32 @@ public class GreenEventsGUI extends javax.swing.JFrame {
         titleLbl.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
         titleLbl.setText("Community Green Events");
 
+        searchBtn.setBackground(new java.awt.Color(145, 198, 167));
         searchBtn.setFont(new java.awt.Font("Trebuchet MS", 0, 14)); // NOI18N
+        searchBtn.setForeground(new java.awt.Color(0, 0, 0));
         searchBtn.setText("Search Event");
         searchBtn.addActionListener(this::searchBtnActionPerformed);
 
+        viewBtn.setBackground(new java.awt.Color(145, 198, 167));
         viewBtn.setFont(new java.awt.Font("Trebuchet MS", 0, 14)); // NOI18N
+        viewBtn.setForeground(new java.awt.Color(0, 0, 0));
         viewBtn.setText("View Event");
         viewBtn.addActionListener(this::viewBtnActionPerformed);
 
         homeBtn.setFont(new java.awt.Font("Trebuchet MS", 0, 12)); // NOI18N
+        homeBtn.setForeground(new java.awt.Color(0, 0, 0));
         homeBtn.setText("Back to Home Page");
         homeBtn.addActionListener(this::homeBtnActionPerformed);
 
+        createBtn.setBackground(new java.awt.Color(145, 198, 167));
         createBtn.setFont(new java.awt.Font("Trebuchet MS", 0, 14)); // NOI18N
+        createBtn.setForeground(new java.awt.Color(0, 0, 0));
         createBtn.setText("Create Event");
         createBtn.addActionListener(this::createBtnActionPerformed);
 
+        registerBtn.setBackground(new java.awt.Color(145, 198, 167));
         registerBtn.setFont(new java.awt.Font("Trebuchet MS", 0, 14)); // NOI18N
+        registerBtn.setForeground(new java.awt.Color(0, 0, 0));
         registerBtn.setText("Register for Event");
         registerBtn.addActionListener(this::registerBtnActionPerformed);
 
@@ -120,14 +165,14 @@ public class GreenEventsGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void searchBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchBtnActionPerformed
-        SearchEventGUI searchEvents = new SearchEventGUI();
+        SearchEventGUI searchEvents = new SearchEventGUI(eventManager);
         searchEvents.setVisible(true);
         
         this.dispose();
     }//GEN-LAST:event_searchBtnActionPerformed
 
     private void viewBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewBtnActionPerformed
-        ViewEventGUI viewEvents = new ViewEventGUI();
+        ViewEventGUI viewEvents = new ViewEventGUI(eventManager);
         viewEvents.setVisible(true);
         
         this.dispose();
@@ -140,14 +185,14 @@ public class GreenEventsGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_homeBtnActionPerformed
 
     private void createBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createBtnActionPerformed
-        CreateEventGUI createEvents = new CreateEventGUI();
+        CreateEventGUI createEvents = new CreateEventGUI(eventManager);
         createEvents.setVisible(true);
         
         this.dispose();
     }//GEN-LAST:event_createBtnActionPerformed
 
     private void registerBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registerBtnActionPerformed
-        RegistrationGUI registerEvents = new RegistrationGUI();
+        RegistrationGUI registerEvents = new RegistrationGUI(eventManager);
         registerEvents.setVisible(true);
         
         this.dispose();
@@ -175,7 +220,7 @@ public class GreenEventsGUI extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new GreenEventsGUI().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new GreenEventsGUI(new EventManager()).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -8,8 +8,17 @@ package wasterecyclingmanager;
  *
  * @author khantsithuhein
  */
+
+import javax.swing.JOptionPane;
+import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+
 public class AddRecordGUI extends javax.swing.JFrame {
     
+    // Use the shared waste manager
+    private WasteManager manager = WasteManagerGUI.getManager();
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AddRecordGUI.class.getName());
 
     /**
@@ -17,6 +26,21 @@ public class AddRecordGUI extends javax.swing.JFrame {
      */
     public AddRecordGUI() {
         initComponents();
+        
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+        
+        // Set GUI colours
+        getContentPane().setBackground(new java.awt.Color(241, 248, 244));
+        lblTitle.setForeground(new java.awt.Color(27, 67, 50));
+        lblsubTitle.setForeground(new java.awt.Color(38, 61, 50));
+        btnSave.setBackground(new java.awt.Color(145, 198, 167));
+
+        // Automatically display today's date
+        txtDate.setText(LocalDate.now().toString());
     }
 
     /**
@@ -50,17 +74,19 @@ public class AddRecordGUI extends javax.swing.JFrame {
 
         lblsubTitle.setText("EcoTrack · Waste & Recycling Manager");
 
-        lblRecordType.setText("Record Type");
+        lblRecordType.setText("Select Record Type");
 
         cmbRecordType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Recycling", "Waste Reduction" }));
 
-        lblRecordId.setText("Record ID");
+        lblRecordId.setText("Record ID (e.g. 1001)");
+
+        txtRecordId.setToolTipText("");
 
         lblDate.setText("Date (YYYY-MM-DD)");
 
-        lblQuantity.setText("Quantity (kg)");
+        lblQuantity.setText("Quantity (kg) (e.g.3.0)");
 
-        lblDetails.setText("Material Type / Reduction Method");
+        lblDetails.setText("Material / Method (e.g.Plastic or Reusable bags)");
 
         btnSave.setText("Save Record");
         btnSave.addActionListener(this::btnSaveActionPerformed);
@@ -138,7 +164,90 @@ public class AddRecordGUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
-        // TODO add your handling code here:
+        // Get values from the input fields
+        String type = cmbRecordType.getSelectedItem().toString();
+        String id = txtRecordId.getText().trim();
+        String date = txtDate.getText().trim();
+        String quantity = txtQuantity.getText().trim();
+        String details = txtDetails.getText().trim();
+
+        // Check for empty fields
+        if (id.isEmpty() || date.isEmpty() ||
+                quantity.isEmpty() || details.isEmpty()) {
+
+            JOptionPane.showMessageDialog(this, "Please fill in all fields.");
+            return;
+        }
+
+        try {
+
+            // Convert input values to the correct data types
+            int recordId = Integer.parseInt(id);
+            double quantityKg = Double.parseDouble(quantity);
+
+            // Validate the date
+            LocalDate.parse(date);
+
+            // Check for invalid numbers
+            if (recordId <= 0 || quantityKg <= 0 ||
+                    !Double.isFinite(quantityKg)) {
+                JOptionPane.showMessageDialog(this,
+                        "ID and quantity must be positive numbers.");
+                return;
+            }
+
+            // Prevent invalid characters in the text file
+            if (details.contains("|") || details.contains("\n") ||
+                    details.contains("\r")) {
+                JOptionPane.showMessageDialog(this,
+                        "Details contain invalid characters.");
+                return;
+            }
+
+            // Create a record based on the selected type
+            WasteRecord record;
+
+            if (type.equals("Recycling")) {
+                record = new RecyclingRecord( recordId, date, quantityKg, details);
+            } else {
+                record = new ReductionRecord( recordId, date, quantityKg, details);
+            }
+
+            // Add the record and check for duplicate ID
+            if (manager.addRecord(record)) {
+
+                // Save records to the text file
+                try {
+                    manager.saveToFile();
+                } catch (IOException e) {
+                    manager.deleteRecord(recordId);
+                    JOptionPane.showMessageDialog(this,
+                            "Unable to save record to file.");
+                    return;
+                }
+
+                JOptionPane.showMessageDialog(this,
+                        "Record saved successfully!");
+
+                // Clear input fields after saving
+                txtRecordId.setText("");
+                txtDate.setText("");
+                txtQuantity.setText("");
+                txtDetails.setText("");
+
+            } else {
+                JOptionPane.showMessageDialog(this,
+                        "Record ID already exists.");
+            }
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Please enter a valid ID and quantity.");
+
+        } catch (DateTimeParseException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Please enter a valid date (YYYY-MM-DD).");
+        }
     }//GEN-LAST:event_btnSaveActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed

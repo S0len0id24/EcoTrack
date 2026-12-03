@@ -14,7 +14,13 @@ public class CommunityGreenEvents {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        GreenEventsGUI gui = new GreenEventsGUI();
+        EventManager eventManager = new EventManager();
+        EventFileManager fileManager = new EventFileManager();
+        
+        fileManager.loadEvents(eventManager);
+        fileManager.loadRegistrations(eventManager);
+        
+        GreenEventsGUI gui = new GreenEventsGUI(eventManager);
         gui.setVisible(true);
     }
     

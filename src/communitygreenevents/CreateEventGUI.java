@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package communitygreenevents;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -11,12 +12,28 @@ package communitygreenevents;
 public class CreateEventGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CreateEventGUI.class.getName());
-
+    private EventManager eventManager;
+    private EventFileManager fileManager = new EventFileManager();
+    
     /**
      * Creates new form CreateEventGUI
      */
-    public CreateEventGUI() {
+    public CreateEventGUI(EventManager eventManager) {
         initComponents();
+        this.eventManager = eventManager;
+        
+        //For layout
+        // Prevent window resizing
+        setResizable(false);
+
+        // Display the window at the centre of the screen
+        setLocationRelativeTo(null);
+        
+        // Set window background colour
+        createEventPnl.setBackground(new java.awt.Color(241, 248, 244));
+
+        // Set main title colour
+        titleLbl1.setForeground(new java.awt.Color(27, 67, 50));
     }
 
     /**
@@ -79,13 +96,20 @@ public class CreateEventGUI extends javax.swing.JFrame {
         typeLbl.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         typeLbl.setText("Event Type");
 
-        typeCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        typeCB.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Cleanup", "Tree Planting" }));
         typeCB.addActionListener(this::typeCBActionPerformed);
 
+        createBtn.setBackground(new java.awt.Color(145, 198, 167));
+        createBtn.setForeground(new java.awt.Color(0, 0, 0));
         createBtn.setText("Create Event");
+        createBtn.addActionListener(this::createBtnActionPerformed);
 
+        clearBtn.setBackground(new java.awt.Color(220, 80, 80));
+        clearBtn.setForeground(new java.awt.Color(0, 0, 0));
         clearBtn.setText("Clear");
+        clearBtn.addActionListener(this::clearBtnActionPerformed);
 
+        backBtn.setForeground(new java.awt.Color(0, 0, 0));
         backBtn.setText("Back");
         backBtn.addActionListener(this::backBtnActionPerformed);
 
@@ -212,11 +236,63 @@ public class CreateEventGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_typeCBActionPerformed
 
     private void backBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBtnActionPerformed
-        GreenEventsGUI greenEvents = new GreenEventsGUI();
+        GreenEventsGUI greenEvents = new GreenEventsGUI(eventManager);
         greenEvents.setVisible(true);
         
         this.dispose();
     }//GEN-LAST:event_backBtnActionPerformed
+
+    private void createBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createBtnActionPerformed
+        String idText = idTF.getText();
+        String eventName = nameTF.getText();
+        String date = dateTF.getText();
+        String location = locationTF.getText();
+        String maxText = maximumParticipantsTF.getText();
+        
+        if(idText.trim().isEmpty() || eventName.trim().isEmpty() || date.trim().isEmpty() || location.trim().isEmpty() || maxText.trim().isEmpty()){
+            JOptionPane.showMessageDialog(this, "Please fill in all the fields.");
+            return;
+        }
+        
+        int eventId;
+        int maxParticipants;
+        
+        try{
+            eventId = Integer.parseInt(idText);
+            maxParticipants = Integer.parseInt(maxText);
+        }catch(NumberFormatException e){
+            JOptionPane.showMessageDialog(this, "Event ID and Maximum Participants must be in digit format.");
+            return;
+        } if(eventId <= 0 || maxParticipants <= 0){
+            JOptionPane.showMessageDialog(this, "Event ID and Maximum Participants must be bigger than zero.");
+            return;
+        } if(eventManager.searchEvent(eventId) != null){
+            JOptionPane.showMessageDialog(this, "An event with this ID is already existing.");
+            return;
+        }
+        
+        String eventType = typeCB.getSelectedItem().toString();
+        
+        GreenEvent event = null;
+        if(eventType.equals("Cleanup")){
+            event = new CleanupEvent(eventId, eventName, date, location, maxParticipants, "General Area");
+        }else if(eventType.equals("Tree Planting")){
+            event = new TreePlantingEvent(eventId, eventName, date, location, maxParticipants, 0);
+        }
+        
+        eventManager.addEvent(event);
+        fileManager.saveEvents(eventManager);
+        JOptionPane.showMessageDialog(this, "Event was created successfully!");
+    }//GEN-LAST:event_createBtnActionPerformed
+
+    private void clearBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearBtnActionPerformed
+        idTF.setText("");
+        nameTF.setText("");
+        dateTF.setText("");
+        locationTF.setText("");
+        maximumParticipantsTF.setText("");
+        typeCB.setSelectedIndex(0);
+    }//GEN-LAST:event_clearBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -240,7 +316,7 @@ public class CreateEventGUI extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new CreateEventGUI().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new CreateEventGUI(new EventManager()).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
