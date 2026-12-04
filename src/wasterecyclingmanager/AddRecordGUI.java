@@ -189,18 +189,14 @@ public class AddRecordGUI extends javax.swing.JFrame {
             LocalDate.parse(date);
 
             // Check for invalid numbers
-            if (recordId <= 0 || quantityKg <= 0 ||
-                    !Double.isFinite(quantityKg)) {
-                JOptionPane.showMessageDialog(this,
-                        "ID and quantity must be positive numbers.");
+            if (recordId <= 0 || quantityKg <= 0 || !Double.isFinite(quantityKg)) {
+                JOptionPane.showMessageDialog(this,"ID and quantity must be positive numbers.");
                 return;
             }
 
             // Prevent invalid characters in the text file
-            if (details.contains("|") || details.contains("\n") ||
-                    details.contains("\r")) {
-                JOptionPane.showMessageDialog(this,
-                        "Details contain invalid characters.");
+            if (details.contains("|") || details.contains("\n") || details.contains("\r")) {
+                JOptionPane.showMessageDialog(this, "Details contain invalid characters.");
                 return;
             }
 

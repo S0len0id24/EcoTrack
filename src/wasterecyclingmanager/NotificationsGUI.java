@@ -56,21 +56,11 @@ public class NotificationsGUI extends javax.swing.JFrame {
 
         // Display daily reminder based on user activity
         if (recordedToday) {
-
-            txtReminder.setText(
-                    "Amazing work! You have recorded your activity today. "
-                    + "Every small action helps build a greener planet!");
-
+            txtReminder.setText("Amazing work! You have recorded your activity today. " + "Every small action helps build a greener planet!");
         } else if (!manager.getRecords().isEmpty()) {
-
-            txtReminder.setText(
-                    "Well done on your previous efforts! "
-                    + "Keep the momentum going by recording today's activity.");
-
+            txtReminder.setText("Well done on your previous efforts! " + "Keep the momentum going by recording today's activity.");
         } else {
-
-            txtReminder.setText(
-                    "Remember to record your first sustainable activity today!");
+            txtReminder.setText("Remember to record your first sustainable activity today!");
         }
 
         // Get total waste quantities
